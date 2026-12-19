@@ -21,3 +21,11 @@
 
 - [小幅曝光差异复核](results/mild-gain-audit/README.md)：24 张独立照片构造散焦对，对比自动估计、分块门控和已知曝光比。
 - [干净运行目录](../../release/README.md)：可运行代码、自制测试图的生成步骤和 CVPR LaTeX 源码。
+
+## 额外核查
+
+- [复现与打包验收](DELIVERY_REPRO_CHECK.md)：结果校验、独立编译和代码运行记录。
+- [成图质量和选源正确率](results/kodak24-transfer/paired-bootstrap.md)：同一批 24 张合成散焦照片上的配对复算。
+- [整像素位移](results/registration-stress/README.md)：固定后端，比较未对齐、估计对齐与已知位移。
+- [局部亮度变化](results/local-exposure-residual/README.md)：全局比例、局部估计和预设正确比例；渐变阴影与亮度边界分别汇报。
+- [输入顺序和曝光尺度](PAIR_USAGE.md)：已知同曝光的换序检查和自有图像运行说明。
