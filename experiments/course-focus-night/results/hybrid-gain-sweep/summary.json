@@ -1,0 +1,244 @@
+{
+  "scene_count": 9,
+  "seed": 20261299,
+  "means": {
+    "gain_0.95": {
+      "denoise_gff": {
+        "psnr": 31.705641327659237,
+        "ssim": 0.9079740298723006,
+        "mae": 0.01835201723559911,
+        "clipped_fraction": 0.0007048170069722358,
+        "actual_gain": 0.9499999999999998,
+        "estimated_gain": 0.9789596315864022
+      },
+      "r111": {
+        "psnr": 32.20216378863549,
+        "ssim": 0.9394799388383949,
+        "mae": 0.017446901482701813,
+        "clipped_fraction": 0.0007048170069722358,
+        "actual_gain": 0.9499999999999998,
+        "estimated_gain": 0.9789596315864022
+      },
+      "repair_after_gff_weights": {
+        "psnr": 31.705641327659237,
+        "ssim": 0.9079740298723006,
+        "mae": 0.01835201723559911,
+        "clipped_fraction": 0.0007048170069722358,
+        "actual_gain": 0.9499999999999998,
+        "estimated_gain": 0.9789596315864022
+      },
+      "repair_before_gff_weights": {
+        "psnr": 31.705641327659237,
+        "ssim": 0.9079740298723006,
+        "mae": 0.01835201723559911,
+        "clipped_fraction": 0.0007048170069722358,
+        "actual_gain": 0.9499999999999998,
+        "estimated_gain": 0.9789596315864022
+      }
+    },
+    "gain_1": {
+      "denoise_gff": {
+        "psnr": 32.20601117191441,
+        "ssim": 0.9144513934649817,
+        "mae": 0.017189328322051136,
+        "clipped_fraction": 0.006077623223830003,
+        "actual_gain": 1.0,
+        "estimated_gain": 1.0196111401939818
+      },
+      "r111": {
+        "psnr": 32.61192354870892,
+        "ssim": 0.9420989407564561,
+        "mae": 0.016470931144992273,
+        "clipped_fraction": 0.006077623223830003,
+        "actual_gain": 1.0,
+        "estimated_gain": 1.0196111401939818
+      },
+      "repair_after_gff_weights": {
+        "psnr": 32.20953951547153,
+        "ssim": 0.9144744280553605,
+        "mae": 0.017181530773447015,
+        "clipped_fraction": 0.006077623223830003,
+        "actual_gain": 1.0,
+        "estimated_gain": 1.0196111401939818
+      },
+      "repair_before_gff_weights": {
+        "psnr": 32.20952952380094,
+        "ssim": 0.9144746770796365,
+        "mae": 0.017181507181055163,
+        "clipped_fraction": 0.006077623223830003,
+        "actual_gain": 1.0,
+        "estimated_gain": 1.0196111401939818
+      }
+    },
+    "gain_1.04": {
+      "denoise_gff": {
+        "psnr": 32.028744668451296,
+        "ssim": 0.9165263562327246,
+        "mae": 0.017471645484982493,
+        "clipped_fraction": 0.0114059951786229,
+        "actual_gain": 1.04,
+        "estimated_gain": 1.0537744372317221
+      },
+      "r111": {
+        "psnr": 32.62409029354106,
+        "ssim": 0.946718663887682,
+        "mae": 0.016383397004390683,
+        "clipped_fraction": 0.0114059951786229,
+        "actual_gain": 1.04,
+        "estimated_gain": 1.0537744372317221
+      },
+      "repair_after_gff_weights": {
+        "psnr": 32.056037870765245,
+        "ssim": 0.9166502461623358,
+        "mae": 0.017423630948663265,
+        "clipped_fraction": 0.0114059951786229,
+        "actual_gain": 1.04,
+        "estimated_gain": 1.0537744372317221
+      },
+      "repair_before_gff_weights": {
+        "psnr": 32.06825906692365,
+        "ssim": 0.9166594455551748,
+        "mae": 0.01742096999344188,
+        "clipped_fraction": 0.0114059951786229,
+        "actual_gain": 1.04,
+        "estimated_gain": 1.0537744372317221
+      }
+    },
+    "gain_1.08": {
+      "denoise_gff": {
+        "psnr": 32.14176850280304,
+        "ssim": 0.9206218876967756,
+        "mae": 0.017061243639743224,
+        "clipped_fraction": 0.01572601140856251,
+        "actual_gain": 1.08,
+        "estimated_gain": 1.097398305397584
+      },
+      "r111": {
+        "psnr": 32.538804220256665,
+        "ssim": 0.9471130869628994,
+        "mae": 0.01631137125418579,
+        "clipped_fraction": 0.01572601140856251,
+        "actual_gain": 1.08,
+        "estimated_gain": 1.097398305397584
+      },
+      "repair_after_gff_weights": {
+        "psnr": 32.19196602631821,
+        "ssim": 0.9208221299164158,
+        "mae": 0.016979110861348706,
+        "clipped_fraction": 0.01572601140856251,
+        "actual_gain": 1.08,
+        "estimated_gain": 1.097398305397584
+      },
+      "repair_before_gff_weights": {
+        "psnr": 32.20991750391404,
+        "ssim": 0.9208372330872822,
+        "mae": 0.016985012914835392,
+        "clipped_fraction": 0.01572601140856251,
+        "actual_gain": 1.08,
+        "estimated_gain": 1.097398305397584
+      }
+    },
+    "gain_1.2": {
+      "denoise_gff": {
+        "psnr": 31.71058012198442,
+        "ssim": 0.922853607756212,
+        "mae": 0.017088798040855366,
+        "clipped_fraction": 0.03525952269874361,
+        "actual_gain": 1.2,
+        "estimated_gain": 1.2204473238998383
+      },
+      "r111": {
+        "psnr": 32.51072935749036,
+        "ssim": 0.9533180206270482,
+        "mae": 0.01565672116989713,
+        "clipped_fraction": 0.03525952269874361,
+        "actual_gain": 1.2,
+        "estimated_gain": 1.2204473238998383
+      },
+      "repair_after_gff_weights": {
+        "psnr": 31.90966646347711,
+        "ssim": 0.9234081241656396,
+        "mae": 0.01678716007013238,
+        "clipped_fraction": 0.03525952269874361,
+        "actual_gain": 1.2,
+        "estimated_gain": 1.2204473238998383
+      },
+      "repair_before_gff_weights": {
+        "psnr": 31.943766704336415,
+        "ssim": 0.9231958358446213,
+        "mae": 0.016923837246623472,
+        "clipped_fraction": 0.03525952269874361,
+        "actual_gain": 1.2,
+        "estimated_gain": 1.2204473238998383
+      }
+    },
+    "gain_1.4": {
+      "denoise_gff": {
+        "psnr": 30.367599820567154,
+        "ssim": 0.9283926227799912,
+        "mae": 0.017852368605353903,
+        "clipped_fraction": 0.06397137147495735,
+        "actual_gain": 1.4,
+        "estimated_gain": 1.418863895621245
+      },
+      "r111": {
+        "psnr": 31.431954178528308,
+        "ssim": 0.9557526902065031,
+        "mae": 0.015757504760060256,
+        "clipped_fraction": 0.06397137147495735,
+        "actual_gain": 1.4,
+        "estimated_gain": 1.418863895621245
+      },
+      "repair_after_gff_weights": {
+        "psnr": 31.005938464608498,
+        "ssim": 0.9302007227964643,
+        "mae": 0.016909295593088337,
+        "clipped_fraction": 0.06397137147495735,
+        "actual_gain": 1.4,
+        "estimated_gain": 1.418863895621245
+      },
+      "repair_before_gff_weights": {
+        "psnr": 31.051278748625187,
+        "ssim": 0.9299462662774902,
+        "mae": 0.016998465068025218,
+        "clipped_fraction": 0.06397137147495735,
+        "actual_gain": 1.4,
+        "estimated_gain": 1.418863895621245
+      }
+    },
+    "gain_1.7": {
+      "denoise_gff": {
+        "psnr": 28.039241692518672,
+        "ssim": 0.9300997958674679,
+        "mae": 0.020036102901153714,
+        "clipped_fraction": 0.1132814597093846,
+        "actual_gain": 1.7,
+        "estimated_gain": 1.7172791588535812
+      },
+      "r111": {
+        "psnr": 29.641129870093582,
+        "ssim": 0.9453546456639865,
+        "mae": 0.016963352461726658,
+        "clipped_fraction": 0.1132814597093846,
+        "actual_gain": 1.7,
+        "estimated_gain": 1.7172791588535812
+      },
+      "repair_after_gff_weights": {
+        "psnr": 29.501775783566213,
+        "ssim": 0.93576224045235,
+        "mae": 0.017517411481411903,
+        "clipped_fraction": 0.1132814597093846,
+        "actual_gain": 1.7,
+        "estimated_gain": 1.7172791588535812
+      },
+      "repair_before_gff_weights": {
+        "psnr": 29.557626927129952,
+        "ssim": 0.9359164156502889,
+        "mae": 0.017512281801081834,
+        "clipped_fraction": 0.1132814597093846,
+        "actual_gain": 1.7,
+        "estimated_gain": 1.7172791588535812
+      }
+    }
+  }
+}

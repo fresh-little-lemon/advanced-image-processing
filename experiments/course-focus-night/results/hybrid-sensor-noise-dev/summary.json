@@ -1,0 +1,61 @@
+{
+  "scene_count": 26,
+  "by_condition": {
+    "matched": {
+      "means": {
+        "gff": 32.645992962362406,
+        "r111": 32.82410705476006,
+        "blind_denoise_gff": 33.104755320732,
+        "blind_denoise_clip_gff": 33.10507916786939,
+        "known_mean_noise_diagnostic": 33.24137334453275
+      },
+      "clip_added_mean": 0.0003238471373932474,
+      "clip_added_interval": [
+        0.0,
+        0.0008991110388241014
+      ]
+    },
+    "lower_B_photons": {
+      "means": {
+        "gff": 29.27910668905486,
+        "r111": 30.552603480403164,
+        "blind_denoise_gff": 31.472363821157124,
+        "blind_denoise_clip_gff": 31.473114324129675,
+        "known_mean_noise_diagnostic": 31.58181797814035
+      },
+      "clip_added_mean": 0.0007505029725461026,
+      "clip_added_interval": [
+        -0.00044451153675048805,
+        0.0026760960260533515
+      ]
+    },
+    "dark_B": {
+      "means": {
+        "gff": 28.08792748903173,
+        "r111": 29.745246136585934,
+        "blind_denoise_gff": 30.681694217648108,
+        "blind_denoise_clip_gff": 30.681694217648108,
+        "known_mean_noise_diagnostic": 30.775886742537395
+      },
+      "clip_added_mean": 0.0,
+      "clip_added_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "bright_B_and_clip": {
+      "means": {
+        "gff": 27.217671967552374,
+        "r111": 29.15966974078668,
+        "blind_denoise_gff": 27.83074139937969,
+        "blind_denoise_clip_gff": 29.519068501403634,
+        "known_mean_noise_diagnostic": 29.551762635627036
+      },
+      "clip_added_mean": 1.6883271020239323,
+      "clip_added_interval": [
+        1.302934445495639,
+        2.0958076478145067
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "rows": 520,
+  "metrics_sha256": "9f5e2ee0c51dbd262ce15aa797c6db2364e33d5ca210f2a9a11c5c41a6de7cf3",
+  "split": "development_only",
+  "scene_count": 26,
+  "conditions": {
+    "matched": [
+      1.0,
+      500,
+      500,
+      1.5
+    ],
+    "lower_B_photons": [
+      1.0,
+      800,
+      180,
+      1.5
+    ],
+    "dark_B": [
+      0.65,
+      800,
+      220,
+      1.5
+    ],
+    "bright_B_and_clip": [
+      1.7,
+      800,
+      220,
+      1.5
+    ]
+  },
+  "seed": 20261272,
+  "methods": [
+    "gff",
+    "r111",
+    "blind_denoise_gff",
+    "blind_denoise_clip_gff",
+    "known_mean_noise_diagnostic"
+  ],
+  "source_sha256": "0df0eaec415f7f36e0517a138fa48c8ed7e45c4176f4aeb548f56d6d90b5eaba",
+  "manifest_sha256": "307dea2fa5e966c56879054dba9cdeb2a74a0a936d04ec8171c2fc55444a6fc2",
+  "sim_note": "Linear RGB Poisson+Gaussian proxy, not unprocessed camera sensor measurements or a learned dataset."
+}

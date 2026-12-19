@@ -1,0 +1,86 @@
+[
+  {
+    "scene": "WHU-083",
+    "condition": "noise_b_strong",
+    "size": [
+      375,
+      500
+    ],
+    "seconds_median": {
+      "gain_gff": 0.188356173000102,
+      "r111": 0.27084233499999755,
+      "blind_denoise_gff": 0.8987266399999498,
+      "hybrid": 0.9890876920003393
+    }
+  },
+  {
+    "scene": "WHU-083",
+    "condition": "bright_b_noise",
+    "size": [
+      375,
+      500
+    ],
+    "seconds_median": {
+      "gain_gff": 0.18609045299990612,
+      "r111": 0.28682476700032566,
+      "blind_denoise_gff": 1.8303379040003165,
+      "hybrid": 1.7926388700002462
+    }
+  },
+  {
+    "scene": "WHU-056",
+    "condition": "noise_b_strong",
+    "size": [
+      644,
+      428
+    ],
+    "seconds_median": {
+      "gain_gff": 0.30103410299989264,
+      "r111": 0.3372089839999717,
+      "blind_denoise_gff": 2.7230162569999266,
+      "hybrid": 2.642094064000048
+    }
+  },
+  {
+    "scene": "WHU-056",
+    "condition": "bright_b_noise",
+    "size": [
+      644,
+      428
+    ],
+    "seconds_median": {
+      "gain_gff": 0.2635081859998536,
+      "r111": 0.3618726110003081,
+      "blind_denoise_gff": 2.6089853069997844,
+      "hybrid": 2.816764015999979
+    }
+  },
+  {
+    "scene": "WHU-044",
+    "condition": "noise_b_strong",
+    "size": [
+      562,
+      843
+    ],
+    "seconds_median": {
+      "gain_gff": 0.571606716000133,
+      "r111": 0.6448348760000044,
+      "blind_denoise_gff": 5.4980859140000575,
+      "hybrid": 4.5994633280001835
+    }
+  },
+  {
+    "scene": "WHU-044",
+    "condition": "bright_b_noise",
+    "size": [
+      562,
+      843
+    ],
+    "seconds_median": {
+      "gain_gff": 0.6021190450001086,
+      "r111": 0.6585844070000348,
+      "blind_denoise_gff": 4.282777602000351,
+      "hybrid": 5.155669538999973
+    }
+  }
+]

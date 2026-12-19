@@ -1,0 +1,58 @@
+{
+  "status": "complete",
+  "split": "development_only",
+  "scene_count": 9,
+  "scenes": [
+    "WHU-004",
+    "WHU-018",
+    "WHU-022",
+    "WHU-052",
+    "WHU-060",
+    "WHU-073",
+    "WHU-080",
+    "WHU-091",
+    "WHU-105"
+  ],
+  "seed": 20261299,
+  "config": {
+    "gain_0.95": [
+      0.95,
+      2,
+      8
+    ],
+    "gain_1": [
+      1.0,
+      2,
+      8
+    ],
+    "gain_1.04": [
+      1.04,
+      2,
+      8
+    ],
+    "gain_1.08": [
+      1.08,
+      2,
+      8
+    ],
+    "gain_1.2": [
+      1.2,
+      2,
+      8
+    ],
+    "gain_1.4": [
+      1.4,
+      2,
+      8
+    ],
+    "gain_1.7": [
+      1.7,
+      2,
+      8
+    ]
+  },
+  "manifest_sha256": "307dea2fa5e966c56879054dba9cdeb2a74a0a936d04ec8171c2fc55444a6fc2",
+  "stage": "non-deployable fixed scan of exposure amplitudes",
+  "rows": 252,
+  "metrics_sha256": "3bc12ba46bd180b4175284c14100e032ae3b1cd2ce860dfef44a9e74105f9755"
+}

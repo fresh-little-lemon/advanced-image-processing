@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "rows": 120,
+  "split": "development_only",
+  "metrics_sha256": "b95ca09f596bb33c481f73d70b44e4b29e19fe70ad7fbf61fe7d2345b4b0dee3",
+  "manifest_sha256": "307dea2fa5e966c56879054dba9cdeb2a74a0a936d04ec8171c2fc55444a6fc2",
+  "seed": 20261219,
+  "repeats": 5,
+  "source_sha256": "a32a8da3ccc7a694bf4eab4916766e33fd7108102f006f34282117c9e4f97f79",
+  "software": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "conditions": [
+    "noise_b_strong",
+    "bright_b_noise"
+  ],
+  "notes": "Algorithm only including noise/gain estimation. One process with one numeric-library thread, warm-up then interleaved methods, not an absolute hardware claim."
+}
