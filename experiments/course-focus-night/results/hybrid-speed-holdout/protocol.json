@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "rows": 376,
+  "metrics_sha256": "ecd99a3a540eec14330d69ce846bdac6ff4a804c336232e378cdfe8c5014841a",
+  "split": "post_primary_heldout",
+  "scene_count": 94,
+  "conditions": [
+    "clean",
+    "noise_b_strong",
+    "dark_b_noise",
+    "bright_b_noise"
+  ],
+  "seed": 20261219,
+  "radius": 3,
+  "base_radius": 5,
+  "selection_metrics_sha256": "76780909cc055ea2bb3f9ca49996265798d7732a0952aadbb51c89f7f323d52a",
+  "ref_metrics_sha256": "64ce8132c1cfc36673e56f1124742e7fde0f1447c778d04c7e4df89e2c37a2af",
+  "manifest_sha256": "1b774803325cb7ca01ea10959da42ff632ce09cd9b476b9b0d48fdf39e874a61",
+  "source_sha256": "328028f595916a8ee2a09886d087449028f7025b89b5fdcf3716308f2171a857"
+}

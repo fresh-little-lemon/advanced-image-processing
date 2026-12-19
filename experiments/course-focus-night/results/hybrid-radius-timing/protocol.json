@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "split": "development_only",
+  "cases": 6,
+  "seed": 20261219,
+  "repeats": 3,
+  "note": "Whole fusion pipeline excluding decode. CPU single process and one numeric library thread. Warmups then interleaved repeats; not hardware benchmark for a target device.",
+  "metrics_sha256": "adb2baca78a866ae518a1586e89c71c48ff335d4c8543c16049cbeb6d6621d81",
+  "manifest_sha256": "307dea2fa5e966c56879054dba9cdeb2a74a0a936d04ec8171c2fc55444a6fc2",
+  "sources_sha256": "30b7f16ff83426d2234183bdc3f6170cfa1b41d73d0ea9cd02c3903a8ecfd28b"
+}
