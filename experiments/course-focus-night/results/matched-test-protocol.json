@@ -1,0 +1,67 @@
+{
+  "status": "complete",
+  "split": "test",
+  "scenes": 94,
+  "seed": 20261219,
+  "manifest": "test_v1.json",
+  "manifest_sha256": "1b774803325cb7ca01ea10959da42ff632ce09cd9b476b9b0d48fdf39e874a61",
+  "fine_tuning": false,
+  "methods": [
+    "sml_gain_r",
+    "pyramid_gain_r"
+  ],
+  "conditions": {
+    "clean": [
+      1.0,
+      0,
+      0
+    ],
+    "noise_b_strong": [
+      1.0,
+      0,
+      11
+    ],
+    "dark_b": [
+      0.65,
+      0,
+      0
+    ],
+    "bright_b": [
+      1.7,
+      0,
+      0
+    ],
+    "dark_b_noise": [
+      0.65,
+      2,
+      8
+    ],
+    "bright_b_noise": [
+      1.7,
+      2,
+      8
+    ]
+  },
+  "freeze_sha256": "87f5fa9ec688aea7ad76a2b76402d2e46d36eba4dc5092c065e2524f37198f2a",
+  "sources": {
+    "matched_baselines.py": "edbd4d5ac10fd11dbb1d2879cecdb953cf781ae2921d8600147943701e723d04",
+    "benchmark.py": "340928a4115df34275af011cb0ecd16023f799f089ca83dc99ce4869f6e2116b",
+    "refinement.py": "a983e48346d8ab62657ade70372eff969cdf4f42b04a484c0869e25397e9512b",
+    "pyramid_baseline.py": "cb4f5b665851c9f913f9da2ceeb48f399a457ba21604f5e3f43e2b7e7d22fda0",
+    "core.py": "12ca99755393abb0527d70c2d224a0ac22b48dce3de72d3b9435d8950e6d7321"
+  },
+  "resume_checkpoints": [
+    {
+      "preserved_scenes": 61,
+      "partial_scenes_repeated": [],
+      "previous_metrics_sha256": "69bf07d881ff32bb472a26a04675fb98312764d8924d8c5863e83cebab5ece1a"
+    },
+    {
+      "preserved_scenes": 89,
+      "partial_scenes_repeated": [],
+      "previous_metrics_sha256": "c5047203543ad588902213fa0f574c227b2b07f4e6f8991fa3495e8036bd4603"
+    }
+  ],
+  "rows": 1128,
+  "metrics_sha256": "b761b086d386d04e91edd061e567c88b6cd21084afc3eb600891034a4fbcc3a9"
+}
