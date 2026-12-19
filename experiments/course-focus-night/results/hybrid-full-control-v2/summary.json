@@ -1,0 +1,230 @@
+{
+  "scene_count": 94,
+  "by_condition": {
+    "clean": {
+      "psnr": {
+        "r111": 35.31034227815947,
+        "denoise_gff": 36.698602097115696,
+        "repair_after_gff_weights": 36.70774081581844,
+        "repair_before_gff_weights": 36.71123183329174
+      },
+      "ssim": {
+        "r111": 0.9954136216413123,
+        "denoise_gff": 0.9934557207051042,
+        "repair_after_gff_weights": 0.9934000576573652,
+        "repair_before_gff_weights": 0.993393209934846
+      },
+      "hybrid_minus_denoise": 0.012629736176035754,
+      "hybrid_minus_denoise_ci": [
+        0.0,
+        0.0315787917794447
+      ],
+      "hybrid_minus_r111": 1.4008895551322642,
+      "hybrid_minus_r111_ci": [
+        1.0886741625113203,
+        1.701746340686418
+      ],
+      "clipped_response_changed_scenes": 2
+    },
+    "noise_a": {
+      "psnr": {
+        "r111": 34.24406251921412,
+        "denoise_gff": 35.03251369582838,
+        "repair_after_gff_weights": 35.037981359997644,
+        "repair_before_gff_weights": 35.06190760851313
+      },
+      "ssim": {
+        "r111": 0.9755465781595125,
+        "denoise_gff": 0.9808697349297746,
+        "repair_after_gff_weights": 0.9808167727777326,
+        "repair_before_gff_weights": 0.9808201839952537
+      },
+      "hybrid_minus_denoise": 0.02939391268475265,
+      "hybrid_minus_denoise_ci": [
+        0.0,
+        0.08818173805425795
+      ],
+      "hybrid_minus_r111": 0.8178450892990125,
+      "hybrid_minus_r111_ci": [
+        0.5203676179292849,
+        1.1254510425475366
+      ],
+      "clipped_response_changed_scenes": 2
+    },
+    "noise_b": {
+      "psnr": {
+        "r111": 33.15092359093668,
+        "denoise_gff": 33.878830225305734,
+        "repair_after_gff_weights": 33.88942579668261,
+        "repair_before_gff_weights": 33.900540310069445
+      },
+      "ssim": {
+        "r111": 0.9681745411826643,
+        "denoise_gff": 0.9671762660229354,
+        "repair_after_gff_weights": 0.9666670082717769,
+        "repair_before_gff_weights": 0.9664329033996596
+      },
+      "hybrid_minus_denoise": 0.02171008476370436,
+      "hybrid_minus_denoise_ci": [
+        0.0,
+        0.05756539918776892
+      ],
+      "hybrid_minus_r111": 0.7496167191327646,
+      "hybrid_minus_r111_ci": [
+        0.5006473178652979,
+        0.9962545372911434
+      ],
+      "clipped_response_changed_scenes": 3
+    },
+    "noise_b_strong": {
+      "psnr": {
+        "r111": 30.332792224728053,
+        "denoise_gff": 31.734842274513802,
+        "repair_after_gff_weights": 31.75123034472694,
+        "repair_before_gff_weights": 31.76374482399814
+      },
+      "ssim": {
+        "r111": 0.906567662569949,
+        "denoise_gff": 0.9266133338542024,
+        "repair_after_gff_weights": 0.9256941691217947,
+        "repair_before_gff_weights": 0.9249999127698374
+      },
+      "hybrid_minus_denoise": 0.02890254948433844,
+      "hybrid_minus_denoise_ci": [
+        0.005629655913581356,
+        0.06130575334547013
+      ],
+      "hybrid_minus_r111": 1.430952599270083,
+      "hybrid_minus_r111_ci": [
+        1.1893518883363625,
+        1.6705601946764965
+      ],
+      "clipped_response_changed_scenes": 6
+    },
+    "equal_noise": {
+      "psnr": {
+        "r111": 32.329773957062535,
+        "denoise_gff": 33.03856751054475,
+        "repair_after_gff_weights": 33.04468762985005,
+        "repair_before_gff_weights": 33.063671517358536
+      },
+      "ssim": {
+        "r111": 0.9445682358112547,
+        "denoise_gff": 0.9558283644473047,
+        "repair_after_gff_weights": 0.955648198694346,
+        "repair_before_gff_weights": 0.9552052359598093
+      },
+      "hybrid_minus_denoise": 0.02510400681378309,
+      "hybrid_minus_denoise_ci": [
+        0.0,
+        0.07531202044134927
+      ],
+      "hybrid_minus_r111": 0.7338975602959902,
+      "hybrid_minus_r111_ci": [
+        0.49526444129588687,
+        0.9768831784567498
+      ],
+      "clipped_response_changed_scenes": 2
+    },
+    "dark_b": {
+      "psnr": {
+        "r111": 35.00626020337099,
+        "denoise_gff": 36.26913344336615,
+        "repair_after_gff_weights": 36.26913344336615,
+        "repair_before_gff_weights": 36.26913344336615
+      },
+      "ssim": {
+        "r111": 0.9952379932437451,
+        "denoise_gff": 0.9931811510227808,
+        "repair_after_gff_weights": 0.9931811510227808,
+        "repair_before_gff_weights": 0.9931811510227808
+      },
+      "hybrid_minus_denoise": 0.0,
+      "hybrid_minus_denoise_ci": [
+        0.0,
+        0.0
+      ],
+      "hybrid_minus_r111": 1.262873239995165,
+      "hybrid_minus_r111_ci": [
+        0.970290871719408,
+        1.5445370198690989
+      ],
+      "clipped_response_changed_scenes": 0
+    },
+    "bright_b": {
+      "psnr": {
+        "r111": 30.88687790753621,
+        "denoise_gff": 28.91482152274225,
+        "repair_after_gff_weights": 31.35531403875799,
+        "repair_before_gff_weights": 31.523885799123214
+      },
+      "ssim": {
+        "r111": 0.9729301933908202,
+        "denoise_gff": 0.9661183485557339,
+        "repair_after_gff_weights": 0.9719495977620988,
+        "repair_before_gff_weights": 0.9727643574454719
+      },
+      "hybrid_minus_denoise": 2.6090642763809635,
+      "hybrid_minus_denoise_ci": [
+        2.2793391364161075,
+        2.9469737996480916
+      ],
+      "hybrid_minus_r111": 0.637007891587,
+      "hybrid_minus_r111_ci": [
+        0.5188712084231492,
+        0.762001877879904
+      ],
+      "clipped_response_changed_scenes": 94
+    },
+    "dark_b_noise": {
+      "psnr": {
+        "r111": 29.70032359692379,
+        "denoise_gff": 31.212311367876186,
+        "repair_after_gff_weights": 31.212311367876186,
+        "repair_before_gff_weights": 31.212311367876186
+      },
+      "ssim": {
+        "r111": 0.8876385167002596,
+        "denoise_gff": 0.912561874272096,
+        "repair_after_gff_weights": 0.912561874272096,
+        "repair_before_gff_weights": 0.912561874272096
+      },
+      "hybrid_minus_denoise": 0.0,
+      "hybrid_minus_denoise_ci": [
+        0.0,
+        0.0
+      ],
+      "hybrid_minus_r111": 1.5119877709523921,
+      "hybrid_minus_r111_ci": [
+        1.2600131592943762,
+        1.7597207745730594
+      ],
+      "clipped_response_changed_scenes": 0
+    },
+    "bright_b_noise": {
+      "psnr": {
+        "r111": 29.986107781265805,
+        "denoise_gff": 28.37719152096387,
+        "repair_after_gff_weights": 30.252278521094695,
+        "repair_before_gff_weights": 30.462468832646493
+      },
+      "ssim": {
+        "r111": 0.9445339572819925,
+        "denoise_gff": 0.9386239331033563,
+        "repair_after_gff_weights": 0.9448651902515011,
+        "repair_before_gff_weights": 0.946048247381013
+      },
+      "hybrid_minus_denoise": 2.085277311682631,
+      "hybrid_minus_denoise_ci": [
+        1.816638050730561,
+        2.368951187643893
+      ],
+      "hybrid_minus_r111": 0.4763610513806889,
+      "hybrid_minus_r111_ci": [
+        0.3519190853245875,
+        0.5993244330505083
+      ],
+      "clipped_response_changed_scenes": 94
+    }
+  }
+}

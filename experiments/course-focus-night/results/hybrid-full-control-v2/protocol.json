@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "rows": 3384,
+  "metrics_sha256": "64ce8132c1cfc36673e56f1124742e7fde0f1447c778d04c7e4df89e2c37a2af",
+  "split": "post_primary_additional_heldout",
+  "scene_count": 94,
+  "seed": 20261219,
+  "conditions": [
+    "clean",
+    "noise_a",
+    "noise_b",
+    "noise_b_strong",
+    "equal_noise",
+    "dark_b",
+    "dark_b_noise"
+  ],
+  "manifest_sha256": "1b774803325cb7ca01ea10959da42ff632ce09cd9b476b9b0d48fdf39e874a61",
+  "primary_metrics_sha256": "ee695d7468ae26f37f1e55439efe81c85c912e458d46f547692b027b0171ec47",
+  "nlm_metrics_sha256": "947815b0fce03977e0466df9596ec1b1e6b7f78ad0b2be73d15085789837d1dd",
+  "bright_metrics_sha256": "3a46a0c1c2de63168b1fa2b7cb0c789046e4a2d81c01d338827b50161d3f6872",
+  "source_file_sha256": "b807c3eea60d8a51ddd19974b9b1075097b175fea76a580d49c1ade7828d20a8",
+  "hybrid_file_sha256": "2c09f5d6fb9919edce399e740e0c16cb877a67a3a2fdf8dfd1bb87fd1b9a3e0a",
+  "note": "Do not reinterpret this post-primary control as selection or adjustment of frozen r111."
+}
