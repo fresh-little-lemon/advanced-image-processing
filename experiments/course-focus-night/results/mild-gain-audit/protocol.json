@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "scene_count": 24,
+  "seed": 785981,
+  "conditions": {
+    "true_gain": [
+      0.94,
+      0.97,
+      1.0,
+      1.03,
+      1.06,
+      1.12
+    ],
+    "noise_sigma_255": [
+      0,
+      10
+    ]
+  },
+  "source": "Kodak24 photos with constructed defocus, cropped by stride 2 after generating full-size pairs",
+  "manifest_sha256": "514821941b1575d3e11d6061f149e388da7debbbfa64c9044c60ac0bcb35cf54",
+  "metrics_sha256": "d65f35addef46f5e6ad32b84be1dc0c506cb798e48133a05b69c7ac361142f9d",
+  "source_sha256": {
+    "mild_gain_audit.py": "623bbe12b3b74cc3b7e333f492220987034745eb34adb153aaebc1e8c6d9d11a",
+    "gain_gate_study.py": "17c34c520cf7c9e19146d68fad6f5c959f8641ee123b33ba465de93828db32ca",
+    "kodak24_transfer.py": "5026aaeff15e261fbaedcb35578072af3958a11aace65ff3b5a5d76b5336f3f7",
+    "refinement.py": "a983e48346d8ab62657ade70372eff969cdf4f42b04a484c0869e25397e9512b"
+  }
+}
