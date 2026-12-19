@@ -1,0 +1,36 @@
+{
+  "status": "complete",
+  "split": "development_only",
+  "scene_count": 9,
+  "scene_ids": [
+    "WHU-004",
+    "WHU-018",
+    "WHU-022",
+    "WHU-052",
+    "WHU-060",
+    "WHU-073",
+    "WHU-080",
+    "WHU-091",
+    "WHU-105"
+  ],
+  "source_sha256": "ad8445a87385fd5f9c750cd1bdfdaa1d7bbf765b77e42a633ca73635b7652a4d",
+  "manifest_sha256": "307dea2fa5e966c56879054dba9cdeb2a74a0a936d04ec8171c2fc55444a6fc2",
+  "seed": 20261219,
+  "conditions": [
+    "clean",
+    "noise_b_strong",
+    "equal_noise",
+    "dark_b_noise",
+    "bright_b_noise"
+  ],
+  "study": "Fix fusion weights, compare denoising before GFF and after source selection.",
+  "resume_checkpoints": [
+    {
+      "preserved_scenes": 8,
+      "partial_scenes_repeated": [],
+      "previous_metrics_sha256": "c0d97781bfc8e4c26c69b6b32ace0abf5a405004917dd849e92ce4eed421eca0"
+    }
+  ],
+  "rows": 270,
+  "metrics_sha256": "9eeae760f309fc4c4dbb5c5aa680a7e3f1165b71f9888643aecb3753b07af902"
+}

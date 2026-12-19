@@ -1,0 +1,62 @@
+{
+  "status": "complete",
+  "split": "external",
+  "scenes": 13,
+  "methods": [
+    "001",
+    "111",
+    "r101",
+    "r111",
+    "gff_linear",
+    "gff_gain_r",
+    "sml",
+    "pyramid"
+  ],
+  "conditions": {
+    "clean": [
+      1.0,
+      0,
+      0
+    ],
+    "noise_b": [
+      1.0,
+      0,
+      5
+    ],
+    "dark_b_noise": [
+      0.65,
+      2,
+      8
+    ],
+    "bright_b_noise": [
+      1.7,
+      2,
+      8
+    ]
+  },
+  "seed": 20261219,
+  "manifest": "external_test_v1.json",
+  "manifest_sha256": "fa82553b9566e8cdff21f1aa82031b7dfb130b80fa95a2b70640811c2b7bd306",
+  "sources": {
+    "experiments/course-focus-night/fusion.py": "ba74a131352b0e99fceb2e6d0ad61361be348d6bd814e7667e224a050f57a7b7",
+    "experiments/course-focus-night/refinement.py": "a983e48346d8ab62657ade70372eff969cdf4f42b04a484c0869e25397e9512b",
+    "experiments/course-focus-night/benchmark.py": "340928a4115df34275af011cb0ecd16023f799f089ca83dc99ce4869f6e2116b",
+    "baselines_gff.py": "ad872be521b8124239fd38d5b7440e315830f49e47b2c86453d2480e5aa0b12a",
+    "src/reliable_focus/core.py": "12ca99755393abb0527d70c2d224a0ac22b48dce3de72d3b9435d8950e6d7321",
+    "src/reliable_focus/crossfit_floor.py": "8ad1084bf053c909fe1d114b2da606663527c3eee841015314b452c612f1af2a",
+    "src/reliable_focus/residual_floor.py": "c4a81901a8cca32314f34877658b2527d5a6e54fb5c9ce2cb49df9ab8da577ea",
+    "src/reliable_focus/diagnostic.py": "0274cfd8ab6087777aa8743c3e2de1f805284b9c7f6ddcd255406ac4168618ce",
+    "src/reliable_focus/io.py": "b4585bcfc202eb07e74a74147468010e6b33ea774ca032f5e5e8b13b4f898d6f",
+    "src/reliable_focus/metrics.py": "3dced776070ab8dfed22ba28d981d05b95fa07bcb69895041ca968e229d9e9c6",
+    "experiments/course-focus-night/pyramid_baseline.py": "cb4f5b665851c9f913f9da2ceeb48f399a457ba21604f5e3f43e2b7e7d22fda0"
+  },
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pillow": "13.0.0"
+  },
+  "score_ssim": true,
+  "rows": 416,
+  "metrics_sha256": "f0336f94ce7866abf797603de7befe69737f0f806cec1aee698ddb79ee25de00"
+}

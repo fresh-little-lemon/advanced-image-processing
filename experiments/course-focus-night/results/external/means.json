@@ -1,0 +1,106 @@
+{
+  "clean": {
+    "001": {
+      "stability_mae": 0.0
+    },
+    "111": {
+      "stability_mae": 0.0
+    },
+    "r101": {
+      "stability_mae": 0.0
+    },
+    "r111": {
+      "stability_mae": 0.0
+    },
+    "gff_linear": {
+      "stability_mae": 0.0
+    },
+    "gff_gain_r": {
+      "stability_mae": 0.0
+    },
+    "sml": {
+      "stability_mae": 0.0
+    },
+    "pyramid": {
+      "stability_mae": 0.0
+    }
+  },
+  "noise_b": {
+    "001": {
+      "stability_mae": 0.00979810941255736
+    },
+    "111": {
+      "stability_mae": 0.007978404512462707
+    },
+    "r101": {
+      "stability_mae": 0.007626495308902622
+    },
+    "r111": {
+      "stability_mae": 0.007662515005113043
+    },
+    "gff_linear": {
+      "stability_mae": 0.018523344292649763
+    },
+    "gff_gain_r": {
+      "stability_mae": 0.015542916537749248
+    },
+    "sml": {
+      "stability_mae": 0.018808901250353064
+    },
+    "pyramid": {
+      "stability_mae": 0.011161648770603964
+    }
+  },
+  "dark_b_noise": {
+    "001": {
+      "stability_mae": 0.04570660449295597
+    },
+    "111": {
+      "stability_mae": 0.018585652330053763
+    },
+    "r101": {
+      "stability_mae": 0.018025337424345436
+    },
+    "r111": {
+      "stability_mae": 0.018042696443331778
+    },
+    "gff_linear": {
+      "stability_mae": 0.07617737453571863
+    },
+    "gff_gain_r": {
+      "stability_mae": 0.03524641050192512
+    },
+    "sml": {
+      "stability_mae": 0.07625682064921988
+    },
+    "pyramid": {
+      "stability_mae": 0.05223255484603814
+    }
+  },
+  "bright_b_noise": {
+    "001": {
+      "stability_mae": 0.06956366118758564
+    },
+    "111": {
+      "stability_mae": 0.015306298914848141
+    },
+    "r101": {
+      "stability_mae": 0.014869009900059292
+    },
+    "r111": {
+      "stability_mae": 0.012314548425120413
+    },
+    "gff_linear": {
+      "stability_mae": 0.10584245778707596
+    },
+    "gff_gain_r": {
+      "stability_mae": 0.020214601216971124
+    },
+    "sml": {
+      "stability_mae": 0.10531401755484907
+    },
+    "pyramid": {
+      "stability_mae": 0.0790332976941677
+    }
+  }
+}
