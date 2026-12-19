@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "split": "synthetic_spatial_exposure_followup",
+  "scene_count": 12,
+  "seed": 20261279,
+  "conditions": [
+    "uniform",
+    "smooth_shadow",
+    "illumination_step"
+  ],
+  "methods": [
+    "global",
+    "affine",
+    "smooth_residual",
+    "oracle"
+  ],
+  "manifest_sha256": "514821941b1575d3e11d6061f149e388da7debbbfa64c9044c60ac0bcb35cf54",
+  "source_sha256": "75c5c69ca03f1747c225985c442d0c2e6f4ba9a299bad8a0f07a34bad2bb1a7e",
+  "crop_pixels": 20,
+  "note": "New fixed exposure fields on the alternate 12 Kodak photographs. Not captured illumination; a known map is a diagnostic reference only; fusion stays fixed.",
+  "rows": 144,
+  "metrics_sha256": "67888f49d7aef7a8c86aa852477feb2041ae069d467ea97869bf119d43161cfa"
+}
