@@ -1,0 +1,72 @@
+{
+  "scene_count": 13,
+  "selected_radius_for_followup": 3,
+  "by_radius": {
+    "3": {
+      "clean": {
+        "psnr": 37.119784602500616,
+        "delta_vs_radius5": 0.014936407263466943,
+        "median_nlm_speedup": 2.518392556200789
+      },
+      "noise_b_strong": {
+        "psnr": 30.304980256780514,
+        "delta_vs_radius5": -0.09331550227921234,
+        "median_nlm_speedup": 2.454695650599216
+      },
+      "dark_b_noise": {
+        "psnr": 29.537003058847272,
+        "delta_vs_radius5": -0.09619977743172853,
+        "median_nlm_speedup": 2.5422082200754175
+      },
+      "bright_b_noise": {
+        "psnr": 28.58381102636074,
+        "delta_vs_radius5": -0.004379519610265102,
+        "median_nlm_speedup": 2.516161232160468
+      }
+    },
+    "4": {
+      "clean": {
+        "psnr": 37.11156238178201,
+        "delta_vs_radius5": 0.006714186544854783,
+        "median_nlm_speedup": 1.4590617054489536
+      },
+      "noise_b_strong": {
+        "psnr": 30.352892446484752,
+        "delta_vs_radius5": -0.04540331257498446,
+        "median_nlm_speedup": 1.4411074456790722
+      },
+      "dark_b_noise": {
+        "psnr": 29.59331896832642,
+        "delta_vs_radius5": -0.03988386795257416,
+        "median_nlm_speedup": 1.3425216459325156
+      },
+      "bright_b_noise": {
+        "psnr": 28.586801753241936,
+        "delta_vs_radius5": -0.0013887927290621332,
+        "median_nlm_speedup": 1.5298364815588208
+      }
+    },
+    "5": {
+      "clean": {
+        "psnr": 37.104848195237146,
+        "delta_vs_radius5": 0.0,
+        "median_nlm_speedup": 1.0
+      },
+      "noise_b_strong": {
+        "psnr": 30.398295759059728,
+        "delta_vs_radius5": 0.0,
+        "median_nlm_speedup": 1.0
+      },
+      "dark_b_noise": {
+        "psnr": 29.633202836278997,
+        "delta_vs_radius5": 0.0,
+        "median_nlm_speedup": 1.0
+      },
+      "bright_b_noise": {
+        "psnr": 28.588190545970992,
+        "delta_vs_radius5": 0.0,
+        "median_nlm_speedup": 1.0
+      }
+    }
+  }
+}

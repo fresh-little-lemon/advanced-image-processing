@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "rows": 156,
+  "metrics_sha256": "76780909cc055ea2bb3f9ca49996265798d7732a0952aadbb51c89f7f323d52a",
+  "split": "development_only",
+  "scene_count": 13,
+  "conditions": [
+    "clean",
+    "noise_b_strong",
+    "dark_b_noise",
+    "bright_b_noise"
+  ],
+  "parameters": [
+    3,
+    4,
+    5
+  ],
+  "seed": 20261299,
+  "manifest_sha256": "307dea2fa5e966c56879054dba9cdeb2a74a0a936d04ec8171c2fc55444a6fc2",
+  "source_sha256": "2dc4f7aadca620588b5049eb06447488e6d88e4f1906ff572ad5bf11db5efa53",
+  "select_rule": "Smallest radius whose mean PSNR tax is <=0.10 dB over nonclean conditions and <=0.20 per condition.",
+  "timing": "NLM stage only, one process, interleaved order on each scene, not independent timing repetitions for one scene."
+}
