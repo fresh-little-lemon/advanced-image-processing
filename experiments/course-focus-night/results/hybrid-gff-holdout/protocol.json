@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "rows": 752,
+  "metrics_sha256": "3a46a0c1c2de63168b1fa2b7cb0c789046e4a2d81c01d338827b50161d3f6872",
+  "split": "heldout_supplement",
+  "scene_count": 94,
+  "seed": 20261219,
+  "conditions": [
+    "bright_b",
+    "bright_b_noise"
+  ],
+  "methods": [
+    "r111",
+    "denoise_gff",
+    "repair_after_gff_weights",
+    "repair_before_gff_weights"
+  ],
+  "manifest_sha256": "1b774803325cb7ca01ea10959da42ff632ce09cd9b476b9b0d48fdf39e874a61",
+  "primary_metrics_sha256": "ee695d7468ae26f37f1e55439efe81c85c912e458d46f547692b027b0171ec47",
+  "source_sha256": {
+    "hybrid_gff_holdout.py": "0f49eeff760ec82e08a63aabf33a2495f50a93e79f115b00b8375df209b1db76",
+    "hybrid_gff_study.py": "2c09f5d6fb9919edce399e740e0c16cb877a67a3a2fdf8dfd1bb87fd1b9a3e0a",
+    "baselines_gff.py": "ad872be521b8124239fd38d5b7440e315830f49e47b2c86453d2480e5aa0b12a",
+    "denoise_baseline.py": "f6de9ede4a4616d13c9cca1911fef308e1c63fda3db06ca23aa651ca37e3dbaf",
+    "refinement.py": "a983e48346d8ab62657ade70372eff969cdf4f42b04a484c0869e25397e9512b"
+  }
+}

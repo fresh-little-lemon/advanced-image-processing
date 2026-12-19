@@ -1,0 +1,29 @@
+{
+  "scene_count": 26,
+  "by_condition": {
+    "clean": {
+      "r111": 37.57723555255691,
+      "denoise_gff": 38.288811412803135,
+      "repair_after_gff_weights": 38.28883992576165,
+      "repair_before_gff_weights": 38.28883993670316
+    },
+    "bright_b": {
+      "r111": 30.685678338874023,
+      "denoise_gff": 28.573609333173206,
+      "repair_after_gff_weights": 31.029712457469778,
+      "repair_before_gff_weights": 31.12655221094169
+    },
+    "bright_b_noise": {
+      "r111": 29.87621338744439,
+      "denoise_gff": 27.82708721701831,
+      "repair_after_gff_weights": 30.03368497033029,
+      "repair_before_gff_weights": 30.12921935619982
+    },
+    "dark_b_noise": {
+      "r111": 29.901485530084294,
+      "denoise_gff": 30.510410166653536,
+      "repair_after_gff_weights": 30.510410166653536,
+      "repair_before_gff_weights": 30.510410166653536
+    }
+  }
+}

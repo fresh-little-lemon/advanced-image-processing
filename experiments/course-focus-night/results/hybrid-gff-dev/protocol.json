@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "split": "development_only",
+  "scene_count": 26,
+  "manifest_sha256": "307dea2fa5e966c56879054dba9cdeb2a74a0a936d04ec8171c2fc55444a6fc2",
+  "method_file_sha256": "2c09f5d6fb9919edce399e740e0c16cb877a67a3a2fdf8dfd1bb87fd1b9a3e0a",
+  "seed": 20261283,
+  "conditions": [
+    "clean",
+    "bright_b",
+    "bright_b_noise",
+    "dark_b_noise"
+  ],
+  "setting": "Same denoising; change where censored-channel repair enters GFF",
+  "rows": 416,
+  "metrics_sha256": "b118b5b036d6e4436901d6afd43ef4cd9fcbf5a1a378a3580e5cb5f6080d6109"
+}
