@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "rows": 624,
+  "metrics_sha256": "81625651e8e830f1f6860c5ffdc243d6bb555e2b53e411c9edf0b2e379b76cea",
+  "split": "development_only",
+  "scene_count": 26,
+  "seed": 20261297,
+  "conditions": [
+    "clean",
+    "noise_a",
+    "noise_b_strong",
+    "equal_noise"
+  ],
+  "methods": [
+    "gain_gff",
+    "r111",
+    "hybrid_radius3"
+  ],
+  "radius": 3,
+  "manifest_sha256": "307dea2fa5e966c56879054dba9cdeb2a74a0a936d04ec8171c2fc55444a6fc2",
+  "source_sha256": "fd2f439faf1b6e31dad7952e54763ce295cace971c0af4c29fbc09872a2014f6",
+  "note": "True exposure gain 1 for all comparisons. In the auto arm forward/reverse predictions use their own reference exposure; also report an estimated common-scale comparison."
+}
