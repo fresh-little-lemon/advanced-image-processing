@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "rows": 108,
+  "metrics_sha256": "d9c3bff30d2c799f5901649f5fa172552415fe32ae72c4b3d264a7b1f788bbcc",
+  "split": "external_photos_exploratory_spatial_exposure",
+  "scene_count": 12,
+  "seed": 20261256,
+  "conditions": [
+    "uniform_scale",
+    "affine_log_gain",
+    "local_shadow"
+  ],
+  "methods": [
+    "global",
+    "affine_estimated",
+    "oracle_spatial"
+  ],
+  "manifest_sha256": "514821941b1575d3e11d6061f149e388da7debbbfa64c9044c60ac0bcb35cf54",
+  "source_sha256": "5ad50b4b6fecbde85caee93c1c7a1357be703215f16d38dc7234b74ce190d0c4",
+  "note": "Gain maps vary before common downstream fusion. Inputs are digitally defocused; no learned fitting or real local lighting claim. Spatial oracle is diagnostic only."
+}

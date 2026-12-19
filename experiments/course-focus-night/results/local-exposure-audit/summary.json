@@ -1,0 +1,65 @@
+{
+  "scene_count": 12,
+  "by_condition": {
+    "uniform_scale": {
+      "global": {
+        "psnr": 36.34276054620298,
+        "ssim": 0.9631865989725475,
+        "gain_log_mae": 0.0016545779346279234,
+        "clip_fraction": 0.07163747151692708
+      },
+      "affine_estimated": {
+        "psnr": 36.34276054620298,
+        "ssim": 0.9631865989725475,
+        "gain_log_mae": 0.0016545779346279234,
+        "clip_fraction": 0.07163747151692708
+      },
+      "oracle_spatial": {
+        "psnr": 36.36484654864073,
+        "ssim": 0.9631962888292743,
+        "gain_log_mae": 0.0,
+        "clip_fraction": 0.07163747151692708
+      }
+    },
+    "affine_log_gain": {
+      "global": {
+        "psnr": 30.451648619353744,
+        "ssim": 0.9472881126129146,
+        "gain_log_mae": 0.1470296628041969,
+        "clip_fraction": 0.01894166734483507
+      },
+      "affine_estimated": {
+        "psnr": 36.0383938892904,
+        "ssim": 0.9461840771238693,
+        "gain_log_mae": 0.005610641606003024,
+        "clip_fraction": 0.01894166734483507
+      },
+      "oracle_spatial": {
+        "psnr": 36.02900199506627,
+        "ssim": 0.9458471371085775,
+        "gain_log_mae": 0.0,
+        "clip_fraction": 0.01894166734483507
+      }
+    },
+    "local_shadow": {
+      "global": {
+        "psnr": 32.84421795918163,
+        "ssim": 0.9485468070216299,
+        "gain_log_mae": 0.08606734708164727,
+        "clip_fraction": 4.8319498697916664e-05
+      },
+      "affine_estimated": {
+        "psnr": 33.25211981021928,
+        "ssim": 0.9500488668012941,
+        "gain_log_mae": 0.0880179030527441,
+        "clip_fraction": 4.8319498697916664e-05
+      },
+      "oracle_spatial": {
+        "psnr": 36.096848749651116,
+        "ssim": 0.9461877436496097,
+        "gain_log_mae": 0.0,
+        "clip_fraction": 4.8319498697916664e-05
+      }
+    }
+  }
+}
