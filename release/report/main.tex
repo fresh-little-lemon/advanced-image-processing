@@ -1,0 +1,163 @@
+% Based on the unmodified CVPR author kit (commit 7f4a6a1).
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{xeCJK}
+\setmainfont{Liberation Serif}
+\setCJKmainfont[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\usepackage[breaklinks,colorlinks,allcolors=blue]{hyperref}
+\usepackage{etoolbox}
+\def\confName{CVPR}
+\def\confYear{2027}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\patchcmd{\abstract}{Abstract}{摘要}{}{}
+\newcommand{\metricname}{峰值信噪比（PSNR）}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{.86}
+\title{面向曝光差异与噪声的可靠多焦点图像融合}
+\author{高级图像处理课程报告}
+\begin{document}
+\maketitle
+\begin{abstract}
+\IfFileExists{sections/abstract-final.tex}{\input{sections/abstract-final}}{%
+多焦点融合需要从同一场景的不同对焦图像中判断清晰区域。局部二阶响应常用来度量清晰度，但更强的噪声也会增大响应，因而未校正的评分容易选中噪声较强的输入。本文从平方拉普拉斯响应中扣除可由噪声解释的部分，使用分开的残差样本选择平坦区域和估计噪声方差，再通过保边权重融合图像。在两张输入的噪声标准差相差 5.5 倍的受控实验中，校正使正确选择清晰来源的像素比例由 49.8\% 提高至 99.0\%，全图峰值信噪比从 25.10 提高至 30.63 dB。MFI-WHU 的 26 个开发场景同样显示，噪声底校正能够改善单张加噪时的重建质量；输入未额外加噪时，两尺度引导滤波融合取得更高的峰值信噪比。}
+\end{abstract}
+
+\section{引言}
+对同一场景拍摄两张对焦位置不同的照片，近景和远景通常分别在不同输入中更清晰。多焦点融合从对齐的两张图中提取清晰区域，合成一张清晰范围更大的图像。本研究将输入之间的曝光差异与噪声差异视为干扰焦点判断的因素，以第一张图的曝光作为融合输出的参考尺度。
+
+传统做法常以局部高频能量判断清晰度：同一纹理失焦后会变平滑，拉普拉斯响应通常减小。但即使两张图里的边缘一样清晰，曝光较高的图也可能产生更大的响应；在线性亮度域，亮度乘以 $g$，平方响应就乘以 $g^2$。噪声也会抬高平方响应，而高亮裁剪会截断真实结构。直接比较响应，容易把光照、噪声或裁剪造成的差异误判成对焦差异。
+
+本文在已有的噪声底校正和拉普拉斯软选择上增加两步。首先，用两张图中共同有效区域的局部平均亮度估计相对曝光，把第二张图映射到第一张图的亮度尺度，使同一边缘的高频能量可以比较。其次，偏亮图发生裁剪时，优先用未触及裁剪的响应来判断来源，重建时只处理已裁剪通道。清晰度得分仍扣除由噪声方差解释的响应能量，再通过保边滤波求融合权重。
+
+\IfFileExists{sections/contribution-final.tex}{\input{sections/contribution-final}}{%
+实验分别考察三个问题：在有已知焦点位置的受控图像上，校正是否改善来源选择；在自然照片构成的散焦图像对上，校正能否提高融合质量；曝光裁剪减少可用观测时，误差来自高频算子还是噪声估计。}
+
+
+\section{相关工作}
+\paragraph{清晰度度量与空间一致性。}
+修正拉普拉斯和（SML）对局部水平与垂直二阶差分的绝对值求和，可衡量图像焦点质量\cite{nayar1994focus}。引导滤波融合（GFF）将图像分为基础层与细节层，并分别用引导滤波平滑来源权重\cite{li2013gff,he2013guided}。Burt 和 Kolczynski 的梯度金字塔方法在多个尺度和方向比较细节显著度与匹配程度，再重建融合图\cite{burt1993enhanced}。本文保留传统高频分析与保边重建的思路，但在计算权重之前显式处理噪声造成的平方响应偏移。二维 Haar 小波则提供另一种细节表示，可在保持融合后端不变的条件下比较算子选择\cite{mallat1989}。
+
+\paragraph{退化条件与公开数据。}
+低秩表示曾用于含噪多焦点融合\cite{li2018lrr}，EDMF 则专门考察曝光不同的输入\cite{edmf2024}。本文自然照片实验采用 Zhang 等人随 MFF-GAN 发布的 MFI-WHU 数据集\cite{zhang2021mffgan}。
+
+\section{方法}
+\subsection{观测与有效区域}
+输入为两张已配准的线性 RGB 图像，分别记为 $I_1$ 和 $I_2$。以 $q=(0.299,0.587,0.114)$ 加权得到第 $i$ 张图的线性亮度 $Y_i$；其未裁剪的观测模型为
+\begin{equation}
+Y_i=e_iS_i+n_i, \qquad i\in\{1,2\},
+\label{eq:observation}
+\end{equation}
+其中 $S_i$ 是该对焦位置下的无噪声亮度，$e_i$ 是相对曝光系数，$n_i$ 是观测噪声。曝光归一化后的亮度为 $X_i=Y_i/e_i$，此时噪声方差缩放为原来的 $1/e_i^2$。在合成机制实验中，使用生成输入时设定的曝光系数；在照片实验中，曝光比由两张输入估计。两组实验均在归一化之前记录发生裁剪的位置。
+
+为使两张图的局部评分基于相同位置，用 $M$ 表示两图共有的有效响应位置。设 $\mathcal N_p$ 是以像素 $p$ 为中心的 $7\times7$ 窗口，则有效位置上的均值记为
+\begin{equation}
+\langle U\rangle_{M,p}
+=\frac{\sum_{q\in\mathcal N_p}M(q)\,U(q)}
+       {\sum_{q\in\mathcal N_p}M(q)}.
+\label{eq:support}
+\end{equation}
+分母为零或共同有效比例低于阈值时，改用后述的低支持规则。
+
+\subsection{清晰度能量的噪声校正}
+令 $h$ 为四邻域拉普拉斯核，中心系数为 $-4$，上下左右为 $1$。在核覆盖位置均有效，且噪声独立同方差时，平方响应的期望为
+\begin{align}
+\mathbb E[(h*X_i)^2]
+ &= (h*S_i)^2+\sigma_i^2\lVert h\rVert_2^2,\\
+\lVert h\rVert_2^2
+ &= (-4)^2+4\cdot1^2=20.
+\end{align}
+这里 $\sigma_i^2$ 是曝光归一化后的亮度噪声方差。RGB 通道噪声独立且方差相同时，亮度噪声方差为通道方差的 $\lVert q\rVert_2^2$ 倍。将平方响应除以 $20$，可把噪声底写成 $\sigma_i^2$。局部差分评分为
+\begin{equation}
+\begin{gathered}
+E_i(p)=\left\langle(h*X_i)^2/20\right\rangle_{M,p},\\
+D(p)=\bigl(E_1(p)-\widehat\sigma_1^2\bigr)
+      -\bigl(E_2(p)-\widehat\sigma_2^2\bigr).
+\end{gathered}
+\label{eq:score}
+\end{equation}
+评分为正时倾向选第一张图，为负时倾向选第二张图。这项减法只改变选源评分，不改变用于重建的像素值。对于空间相关噪声，能量偏移应写成 $h^{\mathsf T}\Sigma_i h$，其中 $\Sigma_i$ 是卷积支撑内的噪声协方差。
+
+\subsection{交叉拟合估噪}
+从含有纹理的残差直接估噪，可能把结构计入噪声；只保留同一批残差中波动最小的样本，又会引入向下的选择偏差。因此，先把每个 $8\times8$ 有效块划为 16 个互不重叠的 $2\times2$ 单元，对每个单元用对角差分提取残差，并按棋盘格交错分成两组。对每张图分别用组一残差的中位绝对偏差筛选波动较小的 20\% 图块，再用入选块的组二残差估计方差。设这组残差为 $R$，对于独立高斯噪声，对角差分核把方差放大 $4$ 倍，高斯变量的中位绝对偏差约为其标准差的 $0.6745$ 倍，因此单折估计量为
+\begin{equation}
+\widehat\sigma^2_{\rm fold}
+ =\left(\frac{\operatorname{med}|R-\operatorname{med}R|}
+               {2\times0.6745}\right)^2.
+\end{equation}
+交换两组后取两次方差的平均；可用图块过少时，不进行噪声底校正。噪声空间独立时，选块与估计没有共用像素；自然纹理仍可落进留出组。
+
+在 128 组 $96\times96$ 常量图加噪的配对诊断中，每次用相同的模板、图块与样本数比较两种估计。在入选块上重复使用选块残差，估计方差平均为真实值的 50.9\%；改用同一块中的留出残差后，平均为真实值的 100.2\%。这一差异来自估计时是否复用了选块样本。
+
+此前的拉普拉斯软选择使用式~\eqref{eq:score} 的噪声底校正，并结合中值与引导滤波生成权重。本文保留该评分与选源框架，加入曝光归一化和裁剪处理（图~\ref{fig:pipeline}）。
+
+\IfFileExists{sections/method-final.tex}{\input{sections/method-final}}{}
+\begin{figure*}[!t]
+\centering
+\newcommand{\stage}[2]{\fbox{\begin{minipage}[c][1.28cm][c]{.198\textwidth}\centering
+\textbf{#1}\\[-.3ex]\small #2\end{minipage}}}
+\stage{统一曝光}{两张输入对齐到第一张的亮度}
+\hfill $\rightarrow$ \hfill
+\stage{比较清晰度}{局部拉普拉斯能量扣除噪声底}
+\hfill $\rightarrow$ \hfill
+\stage{平滑来源权重}{根据有效响应判断来源并保留边界}
+\hfill $\rightarrow$ \hfill
+\stage{融合重建}{修正裁剪通道，以权重合成图像}
+\caption{完整方法的主要步骤。将两张输入统一到第一张图的曝光。选源评分优先利用共同有效响应并扣除噪声贡献；重建时先处理被高亮裁剪的通道，再按软权重融合。}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{实验}
+\subsection{评估问题}
+我们将质量比较与机制验证分开。自然照片实验以全清晰参考评价融合结果，回答算法相对已有传统方法的表现；受控实验另有逐像素焦点真值，可以判断质量变化是否确实来自选对清晰来源。消融在同一评分与重建框架内进行，以避免把算子差异误写成模块收益。
+
+\subsection{受控实验设计}
+生成 8 张 $144\times144$ 全清晰图，用预先定义的单一焦点掩膜产生互补散焦输入。实验包括无噪声、任一输入噪声较强、两张噪声相同，以及第二张图曝光偏低或偏高。非对称噪声的 RGB 通道标准差分别为 $2/255$ 和 $11/255$；两种曝光设定分别将第二张图按 0.65 和 1.7 倍缩放，再加噪和裁剪。每个场景在三个噪声种子上重复，汇总时场景等权。
+
+受控实验使用已知的曝光倍率，在共同有效比例达到 70\% 时做硬选择；不足时优先选未裁剪来源，或对两张图等权。对照包含未经平滑的硬选择，以及共享保边后端、不校正、估计校正和已知方差校正三种设置。用单位能量的三方向 Haar 细节替换拉普拉斯核，形成相同后端的算子对照。
+
+指标包括全图线性 RGB 的\metricname、焦点交界带的均方根误差（RMSE），以及远离交界且两张图都有足够有效响应的位置上选对来源的比例；同一位置两张图等权计半分。有效覆盖率是参与来源判定的位置占远离交界区域的比例。
+
+
+
+\begin{table}[!t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+输入条件 & 不校正 & 估计校正 & 已知方差\\
+\midrule
+无添加噪声 & 47.35 & 47.35 & 47.35 \\
+输入 1 噪声较强 & 25.18 & 30.38 & 30.20 \\
+输入 2 噪声较强 & 25.10 & 30.63 & 30.26 \\
+两张图噪声相同 & 30.12 & 30.12 & 30.12 \\
+输入 2 偏暗 & 26.04 & 28.21 & 27.98 \\
+输入 2 偏亮且裁剪 & 30.19 & 29.88 & 30.37 \\
+\bottomrule
+\end{tabular}
+\caption{受控图像的平均 PSNR（dB）。三种拉普拉斯方法共享同一保边融合后端，区别在于噪声底校正。}
+\label{tab:controlled}
+\end{table}
+
+\subsection{噪声校正与焦点判定}
+当第二张输入噪声更强时，扣除估计噪声底使焦点来源选对率从 49.8\% 提升至 99.0\%，焦点边界带 RMSE 从 0.0560 降至 0.0283；该条件下内部有效覆盖率为 100.0\%。将强噪声移到第一张，PSNR 同样提高（表~\ref{tab:controlled}）。未校正的 Haar 在第二张输入强噪声时已达到 30.05 dB，高于未校正的拉普拉斯 25.10 dB；估计校正后分别为 30.25 和 30.63 dB。算子选择与噪声底校正提供了不同的改进途径。
+
+\paragraph{裁剪降低估噪可靠性。}
+第二张输入偏亮并裁剪时，使用估计方差的校正由 30.19 降至 29.88 dB，换成已知方差则为 30.37 dB；参与内部选源判断的共同有效区域约为 66.7\%。固定算子和融合后端，仅换方差后表现回升，说明这里的主要问题是噪声差估计。对无噪声图像，硬选择为 49.61 dB，加入权重平滑后为 47.35 dB；当边界已经判对，平滑会混入部分失焦内容。
+
+\IfFileExists{sections/natural-final.tex}{\input{sections/natural-final}}{\input{sections/natural-development}}
+\IfFileExists{sections/supplementary-results.tex}{\input{sections/supplementary-results}}{}
+\section{结论}
+\IfFileExists{sections/conclusion-final.tex}{\input{sections/conclusion-final}}{%
+平方拉普拉斯响应既包含场景细节，也包含噪声引入的能量偏移。将两张图置于共同亮度尺度后，校正噪声底能够改善非对称噪声下的局部选源。已知方差对照进一步表明，曝光裁剪改变了噪声估计所用的样本，导致估计校正的收益下降。自然照片开发实验显示，估计校正相对同一框架的未校正版有改善，交叉拟合与固定标量校准则各有适用条件。}
+
+\newpage
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references}
+}
+\end{document}
