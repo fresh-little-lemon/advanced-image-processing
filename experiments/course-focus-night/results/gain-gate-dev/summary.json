@@ -1,0 +1,38 @@
+{
+  "clean": {
+    "changed_gains": 3,
+    "dpsnr": 0.2299293660110713,
+    "wins": 3,
+    "losses": 0
+  },
+  "noise_b_strong": {
+    "changed_gains": 6,
+    "dpsnr": 0.16277451988079614,
+    "wins": 6,
+    "losses": 0
+  },
+  "dark_b": {
+    "changed_gains": 0,
+    "dpsnr": 0.0,
+    "wins": 0,
+    "losses": 0
+  },
+  "bright_b": {
+    "changed_gains": 0,
+    "dpsnr": 0.0,
+    "wins": 0,
+    "losses": 0
+  },
+  "dark_b_noise": {
+    "changed_gains": 0,
+    "dpsnr": 0.0,
+    "wins": 0,
+    "losses": 0
+  },
+  "bright_b_noise": {
+    "changed_gains": 0,
+    "dpsnr": 0.0,
+    "wins": 0,
+    "losses": 0
+  }
+}
