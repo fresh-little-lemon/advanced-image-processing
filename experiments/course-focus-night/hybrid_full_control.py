@@ -1,8 +1,9 @@
 """Complete the nine-condition audit of the hybrid; preserve original frozen results.
 
-Primary r111, bright-case follow-up, and blind NLM are read from verified runs.
-When clipping cannot activate, the hybrid equals the blind NLM+GFF baseline.
-Those exact existing observations need not be recomputed.
+The bright-case follow-up used one precise pixelwise NLM implementation.
+Recompute all other conditions with that exact implementation. Do not reuse
+the separate blind NLM results: NumPy scalar promotion changes its arithmetic
+precision, which can perturb hard saliency comparisons.
 """
 import argparse
 import csv
@@ -27,33 +28,15 @@ def verified(directory):
     return t,list(csv.DictReader(scores.open()))
 
 def worker(job):
-    s,root,seed,blind,raw=job
-    sid=s['scene_id']; x=read_scene(s,root)
-    reuse={};need=[]
-    for c in NEW:
-        if c not in blind:
-            need.append(c); continue
-        a,b=degrade(x['A'],x['B'],c,seed,int(sid[-3:]))
-        g=relative_gain(a,b)
-        # In either of these cases repair_b returns precisely the same RGB array.
-        if g<=1. or not (b>=.998).any():
-            for method in METHODS:
-                row=raw[c] if method=='r111' else blind[c]
-                reuse[c,method]=dict(scene=sid,condition=c,method=method,seed=seed,
-                   psnr=float(row['psnr']),ssim=float(row['ssim']),mae=float(row['mae']),
-                   evaluated='verified_equivalence')
-        else:
-            need.append(c)
-    if need:
-        hybrid.MODES=tuple(need)
-        for row in hybrid.evaluate((s,root,seed)):
-            c=row['condition']; m=row['method']
-            if m=='r111': assert abs(row['psnr']-float(raw[c]['psnr']))<1e-9
-            if m=='denoise_gff' and c in blind:
-                assert abs(row['psnr']-float(blind[c]['psnr']))<1e-9
-            reuse[c,m]=dict(row,evaluated='recomputed')
-    assert len(reuse)==len(NEW)*len(METHODS)
-    return [reuse[c,m] for c in NEW for m in METHODS]
+    s,root,seed,raw=job
+    hybrid.MODES=NEW
+    rows=hybrid.evaluate((s,root,seed))
+    assert len(rows)==len(NEW)*len(METHODS)
+    for row in rows:
+        if row['method']=='r111':
+            assert abs(row['psnr']-float(raw[row['condition']]['psnr']))<1e-9
+        row['evaluated']='same_arithmetic_recomputed'
+    return rows
 
 def save(p,d):
     tmp=p.with_suffix('.tmp')
@@ -69,7 +52,6 @@ def main(o):
     manifest=ROOT/'data/manifests/test_v1.json'; assert sha(manifest)==t['manifest_sha256']
     scenes=json.loads(manifest.read_text()); assert len(scenes)==94 and all(x['split']=='test' for x in scenes)
     raw={(r['scene'],r['condition']):r for r in base if r['method']=='r111' and r['condition'] in NEW}
-    bn={(r['scene'],r['condition']):r for r in nlm if r['method']=='nlm_blind_gff_gain_r'}
     protocol=o.output/'protocol.json';f=o.output/'metrics-new-conditions.csv'
     config=dict(split='post_primary_additional_heldout',scene_count=94,seed=t['seed'],conditions=list(NEW),
                 manifest_sha256=sha(manifest),primary_metrics_sha256=t['metrics_sha256'],
@@ -99,8 +81,7 @@ def main(o):
         for s in scenes:
             sid=s['scene_id']
             if sid not in done:
-                jobs[pool.submit(worker,(s,o.data,t['seed'],{c:bn[sid,c] for c in NEW if (sid,c) in bn},
-                                        {c:raw[sid,c] for c in NEW}))]=sid
+                jobs[pool.submit(worker,(s,o.data,t['seed'],{c:raw[sid,c] for c in NEW}))]=sid
         for job in as_completed(jobs):
             sid=jobs[job]; rr=job.result();done[sid]=rr
             w.writerows(rr);fd.flush();os.fsync(fd.fileno())
