@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "rows": 120,
+  "metrics_sha256": "5c0eea979985edc91c96d477e8c393847880f6cac91868ed5200f4b541ce7918",
+  "split": "synthetic_exposure_boundary",
+  "scene_count": 12,
+  "seed": 20261293,
+  "conditions": [
+    "curved_step",
+    "smooth_transition"
+  ],
+  "methods": [
+    "global",
+    "affine",
+    "spatial_only",
+    "range_weighted",
+    "oracle"
+  ],
+  "crop_pixels": 20,
+  "source_sha256": "39d87c2dd66c3324fb813057efcd855f9df72cffb8c70ac7f9a8c8d6c674d40a",
+  "manifest_sha256": "514821941b1575d3e11d6061f149e388da7debbbfa64c9044c60ac0bcb35cf54",
+  "note": "New fixed curved and smooth fields on Kodak photos; downstream equal-gain fusion fixed; spatial-only and range-weighted alternatives are post-primary diagnostics."
+}
