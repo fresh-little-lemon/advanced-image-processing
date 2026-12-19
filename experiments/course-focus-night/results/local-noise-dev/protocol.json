@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "manifest": "validation_v1.json",
+  "manifest_sha256": "307dea2fa5e966c56879054dba9cdeb2a74a0a936d04ec8171c2fc55444a6fc2",
+  "source_sha256": {
+    "local_noise_study.py": "808726ef277c139935c89b37575f234e2dbed9345990b99fba5ea6659bf80568",
+    "local_noise.py": "8384ac0ab2edc133aaf36d4066bdb62f8bedd1aa89d82238dec34dfd39bb9273",
+    "benchmark.py": "340928a4115df34275af011cb0ecd16023f799f089ca83dc99ce4869f6e2116b",
+    "refinement.py": "a983e48346d8ab62657ade70372eff969cdf4f42b04a484c0869e25397e9512b"
+  },
+  "seed": 20261249,
+  "conditions": [
+    "clean",
+    "stationary",
+    "horizontal_noise",
+    "vertical_noise",
+    "checker_noise"
+  ],
+  "scene_count": 26,
+  "purpose": "development-only spatial-noise exploration; r111 still frozen in primary holdout",
+  "metrics_sha256": "679e0cd74528e9f3f5c136b2a93c9863c8f31e04d8bd8eaf99155a48bf32c018"
+}
