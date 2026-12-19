@@ -1,0 +1,41 @@
+{
+  "status": "complete",
+  "rows": 360,
+  "metrics_sha256": "18a5cdc4c11f8b05434217a8185cd4bd059ddbc9368965510e2fa4c521e14cb5",
+  "split": "external_photographs_synthetic_focus",
+  "scene_count": 24,
+  "manifest_sha256": "514821941b1575d3e11d6061f149e388da7debbbfa64c9044c60ac0bcb35cf54",
+  "seed": 20261296,
+  "conditions": {
+    "clean": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "strong_B_noise": [
+      1.0,
+      0.0,
+      10.0
+    ],
+    "brighter_B_and_noise": [
+      1.5,
+      2.0,
+      7.0
+    ]
+  },
+  "methods": [
+    "gain_gff",
+    "r111",
+    "blind_denoise_gff",
+    "hybrid_radius5",
+    "hybrid_radius3"
+  ],
+  "sources_sha256": {
+    "kodak24_transfer.py": "5026aaeff15e261fbaedcb35578072af3958a11aace65ff3b5a5d76b5336f3f7",
+    "denoise_baseline.py": "f6de9ede4a4616d13c9cca1911fef308e1c63fda3db06ca23aa651ca37e3dbaf",
+    "hybrid_gff_study.py": "2c09f5d6fb9919edce399e740e0c16cb877a67a3a2fdf8dfd1bb87fd1b9a3e0a"
+  },
+  "blur_sigma": 2.4,
+  "focus_mask": "Fixed smooth curves, score source selection only where complementary focus mask exceeds 0.9 or below 0.1",
+  "source": "https://r0k.us/graphics/kodak/"
+}
