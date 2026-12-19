@@ -27,6 +27,7 @@ from reliable_focus.io import read_rgb
 from reliable_focus.metrics import psnr
 from fusion import estimate_gain, weights_pair
 from reliable_focus.crossfit_floor import estimate_crossfit
+from refinement import relative_gain, refined
 
 # (relative exposure of second image; sigma of RGB noise on A and B, in 1/255)
 CONDITIONS = {
@@ -46,7 +47,8 @@ FLAGS = {
 }
 MANIFESTS = dict(dev='validation_v1.json', test='test_v1.json', external='external_test_v1.json')
 COUNTS = dict(dev=26, test=94, external=13)
-DEFAULT_METHODS = ['gff_author', 'gff_linear', 'sml', 'gff_gain', 'pyramid', *FLAGS]
+REFINED = {'r'+k: v for k,v in FLAGS.items() if v[0]}
+DEFAULT_METHODS = ['gff_author', 'gff_linear', 'sml', 'gff_gain', 'pyramid', 'gff_gain_r', *FLAGS, *REFINED]
 
 
 def sha(p):
@@ -88,7 +90,8 @@ def ssim_luma(a,b):
 
 def predictions(a,b,methods):
     g=estimate_gain(a,b) if any(m.startswith('1') or m=='gff_gain' for m in methods) else 1.
-    needs_sigma=any(m in FLAGS and FLAGS[m][2] for m in methods)
+    rg=relative_gain(a,b) if any(m in REFINED or m=='gff_gain_r' for m in methods) else 1.
+    needs_sigma=any((m in FLAGS and FLAGS[m][2]) or (m in REFINED and REFINED[m][2]) for m in methods)
     sigmas,info=estimate_crossfit(a,b) if needs_sigma else ((0.,0.),{})
     for m in methods:
         if m in FLAGS:
@@ -96,6 +99,11 @@ def predictions(a,b,methods):
             scale=g if gain else 1.
             w,c=weights_pair(a,b,sigmas,support,noise,scale)
             pred=np.clip(w[...,None]*a+(1-w[...,None])*(b/scale),0,1)
+        elif m in REFINED:
+            _,support,noise=REFINED[m]
+            pred=refined(a,b,rg,sigmas,support,noise)
+        elif m=='gff_gain_r':
+            pred=fuse_gff([a,np.clip(b/rg,0,1)],GFFConfig(profile='continuous_shared_gray'))
         elif m=='gff_author':
             pred=decode_srgb(fuse_gff([encode_srgb(a),encode_srgb(b)],GFFConfig(profile='author_aligned')))
         elif m=='gff_linear':
@@ -156,7 +164,7 @@ def main():
     manifest=ROOT/'data/manifests'/MANIFESTS[args.split]
     scenes=json.loads(manifest.read_text())
     assert len(scenes)==len({s['scene_id'] for s in scenes})==COUNTS[args.split]
-    sources=[HERE/'fusion.py',Path(__file__),
+    sources=[HERE/'fusion.py',HERE/'refinement.py',Path(__file__),
              ROOT/'baselines_gff.py',ROOT/'src/reliable_focus/core.py',
              ROOT/'src/reliable_focus/crossfit_floor.py',
              ROOT/'src/reliable_focus/residual_floor.py',

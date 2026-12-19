@@ -34,7 +34,11 @@ def summarize(paths):
         for first,second in [('111','001'),('111','110'),('111','101'),('111','011'),
                              ('111','gff_linear'),('111','gff_author'),('111','gff_gain'),
                              ('111','sml'),('111','pyramid'),
-                             ('001','gff_linear'),('101','gff_gain')]:
+                             ('001','gff_linear'),('101','gff_gain'),
+                             *[(m,b) for m in ('r100','r101','r110','r111')
+                               for b in ('001','111','gff_linear','gff_author','gff_gain_r','sml','pyramid')],
+                             ('r111','r110'),('r111','r101'),('r111','r100'),
+                             ('r101','r100'),('r110','r100')]:
             if first not in methods or second not in methods:
                 continue
             d=cube[c,first]-cube[c,second]

@@ -35,3 +35,20 @@ Each run records input/config/source identities and per-scene metrics. Apply
 gain before additive noise and clamp pixels to [0,1]. All methods receive
 identical noise realizations. Report means and paired bootstrap intervals with
 the scene as the resampling unit.
+
+## Development selection and frozen test
+
+The hard clipping override in the initial design is retained as an ablation.
+The refined design computes gain from 11×11 pooled luminance using a log-gain
+deadband, applies clipped-response support only when exposure B is brighter,
+and treats a saturated B channel as a lower bound rather than forcing a
+whole-pixel weight switch. The r100/r101/r110/r111 labels represent the four
+refined variants. gff_gain_r uses the same refined gain but no other modules.
+
+Freeze configuration on development outputs before accessing held-out test
+results. Run select_candidate.py on the completed disjoint method groups
+(or a single full development run). The rule is equal-weight mean PSNR over
+four exposure stress conditions, guarded by <=0.20 dB mean loss over the five
+no-gain conditions relative to 001, with a 0.05 dB minimum increase to select
+the next candidate. Retain all variants in the frozen test; test outcomes do
+not change the selected method.
