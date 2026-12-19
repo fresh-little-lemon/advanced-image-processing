@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "standalone_array_checks": 32,
+  "scene_count": 3,
+  "rows": 48,
+  "metrics_sha256": "246099c46991f7a268dbd426d8e7bf935cb9ae3b410dd83df54cfb06294969d9",
+  "source_sha256": "8fe8b481198298e2211f6cdf45cd95e16269fe58beb33bd5222e94c67334e683",
+  "note": "Single CPU process, interleaved repeats, bitwise equality for specified Python-float sigma. Does not change the frozen benchmarks."
+}
