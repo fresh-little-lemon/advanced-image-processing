@@ -1,0 +1,89 @@
+{
+  "status": "complete",
+  "split": "dev",
+  "scenes": 26,
+  "methods": [
+    "000",
+    "001",
+    "010",
+    "011",
+    "100",
+    "101",
+    "110",
+    "111",
+    "gff_author",
+    "gff_linear",
+    "gff_gain",
+    "sml"
+  ],
+  "conditions": {
+    "clean": [
+      1.0,
+      0,
+      0
+    ],
+    "noise_a": [
+      1.0,
+      5,
+      0
+    ],
+    "noise_b": [
+      1.0,
+      0,
+      5
+    ],
+    "noise_b_strong": [
+      1.0,
+      0,
+      11
+    ],
+    "equal_noise": [
+      1.0,
+      5,
+      5
+    ],
+    "dark_b": [
+      0.65,
+      0,
+      0
+    ],
+    "bright_b": [
+      1.7,
+      0,
+      0
+    ],
+    "dark_b_noise": [
+      0.65,
+      2,
+      8
+    ],
+    "bright_b_noise": [
+      1.7,
+      2,
+      8
+    ]
+  },
+  "seed": 20261219,
+  "manifest": "validation_v1.json",
+  "manifest_sha256": "307dea2fa5e966c56879054dba9cdeb2a74a0a936d04ec8171c2fc55444a6fc2",
+  "sources": {
+    "experiments/course-focus-night/fusion.py": "ba74a131352b0e99fceb2e6d0ad61361be348d6bd814e7667e224a050f57a7b7",
+    "experiments/course-focus-night/benchmark.py": "fb5892e3d547c17fa4deaa35cbb89815109d9b59ce321d13807852cc1d82b93b",
+    "baselines_gff.py": "ad872be521b8124239fd38d5b7440e315830f49e47b2c86453d2480e5aa0b12a",
+    "src/reliable_focus/core.py": "12ca99755393abb0527d70c2d224a0ac22b48dce3de72d3b9435d8950e6d7321",
+    "src/reliable_focus/crossfit_floor.py": "8ad1084bf053c909fe1d114b2da606663527c3eee841015314b452c612f1af2a",
+    "src/reliable_focus/residual_floor.py": "c4a81901a8cca32314f34877658b2527d5a6e54fb5c9ce2cb49df9ab8da577ea",
+    "src/reliable_focus/diagnostic.py": "0274cfd8ab6087777aa8743c3e2de1f805284b9c7f6ddcd255406ac4168618ce",
+    "src/reliable_focus/io.py": "b4585bcfc202eb07e74a74147468010e6b33ea774ca032f5e5e8b13b4f898d6f",
+    "src/reliable_focus/metrics.py": "3dced776070ab8dfed22ba28d981d05b95fa07bcb69895041ca968e229d9e9c6"
+  },
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pillow": "13.0.0"
+  },
+  "score_ssim": true,
+  "rows": 2808,
+  "metrics_sha256": "324b7490887ae045dd83f3c989107bf2dec812e2217fb934be13d7ff7cafe25f"
+}
