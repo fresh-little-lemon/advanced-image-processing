@@ -1,0 +1,49 @@
+{
+  "scene_count": 12,
+  "shifts": {
+    "0,0": {
+      "psnr": {
+        "unregistered": 37.822268428349986,
+        "estimated": 37.822268428349986,
+        "known_shift": 37.822268428349986
+      },
+      "estimated_correct": 12,
+      "photos": 12,
+      "recovered_db": 0.0,
+      "oracle_recovered_db": 0.0
+    },
+    "2,0": {
+      "psnr": {
+        "unregistered": 25.413281993678666,
+        "estimated": 37.82227021661554,
+        "known_shift": 37.82227021661554
+      },
+      "estimated_correct": 12,
+      "photos": 12,
+      "recovered_db": 12.408988222936877,
+      "oracle_recovered_db": 12.408988222936877
+    },
+    "3,-2": {
+      "psnr": {
+        "unregistered": 23.613312456835853,
+        "estimated": 37.82226600519646,
+        "known_shift": 37.82226600519646
+      },
+      "estimated_correct": 12,
+      "photos": 12,
+      "recovered_db": 14.208953548360608,
+      "oracle_recovered_db": 14.208953548360608
+    },
+    "4,3": {
+      "psnr": {
+        "unregistered": 22.953596346208343,
+        "estimated": 37.82203196877847,
+        "known_shift": 37.82203196877847
+      },
+      "estimated_correct": 12,
+      "photos": 12,
+      "recovered_db": 14.868435622570125,
+      "oracle_recovered_db": 14.868435622570125
+    }
+  }
+}

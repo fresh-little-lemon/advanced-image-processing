@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "rows": 144,
+  "metrics_sha256": "0a7fa8b2eede7a990d8246684f7ab217f4d72eb20067706c015494bc5c91f692",
+  "split": "external_photo_synthetic_registration",
+  "scene_count": 12,
+  "seed": 20261251,
+  "shifts": [
+    [
+      0,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      -2
+    ],
+    [
+      4,
+      3
+    ]
+  ],
+  "source": "Kodak24, synthetic focus/exposure as defined",
+  "manifest_sha256": "514821941b1575d3e11d6061f149e388da7debbbfa64c9044c60ac0bcb35cf54",
+  "source_sha256": "eee02cb79edf8e89aa56e6e5afaf41620e19d969b211aa8e4a4a37c6f0f4a9ae",
+  "crop_pixels": 20,
+  "ncc_max_window": 5,
+  "noise": "A=2/255, B=6/255 added before shift, same fields paired across shift conditions",
+  "note": "Integer whole-frame translation only; measured inside common support. No camera breathing, motion or local parallax tested."
+}
