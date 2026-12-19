@@ -12,7 +12,7 @@ python experiments/course-focus-night/fuse_hybrid_pair.py first.png second.png f
 python experiments/course-focus-night/fuse_hybrid_pair.py first.png second.png fused.png --gain 1
 ```
 
-实际曝光不同时不要强制等曝光。默认的搜索窗口是 11×11；`--radius 3` 改成 7×7，适合算力受限但能接受轻微质量损失的情形。输出 PNG 不覆盖同名文件。
+实际曝光不同时不要强制等曝光。如果一张图已经出现高光饱和，且另一张图保有需要的高光细节，优先把后者作为第一张图。即使输入了准确的曝光比，如果选较亮的曝光作输出参考，后续输出仍可能再次裁掉高光。默认的搜索窗口是 11×11；`--radius 3` 改成 7×7，适合算力受限但能接受轻微质量损失的情形。输出 PNG 不覆盖同名文件。
 
 ## 为什么提供固定曝光选项
 
