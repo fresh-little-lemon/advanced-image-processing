@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "split": "development_only",
+  "scene_count": 26,
+  "manifest_sha256": "307dea2fa5e966c56879054dba9cdeb2a74a0a936d04ec8171c2fc55444a6fc2",
+  "conditions": [
+    "clean",
+    "noise_b_strong",
+    "equal_noise",
+    "dark_b_noise"
+  ],
+  "seed": 20261219,
+  "parameters": {
+    "search": 11,
+    "patch": 3,
+    "h_factor": 0.55,
+    "sigma": "oracle per-source injected RGB, exposure-adjusted"
+  },
+  "software": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pillow": "13.0.0"
+  },
+  "source_sha256": {
+    "experiments/course-focus-night/denoise_baseline.py": "f6de9ede4a4616d13c9cca1911fef308e1c63fda3db06ca23aa651ca37e3dbaf",
+    "experiments/course-focus-night/benchmark.py": "340928a4115df34275af011cb0ecd16023f799f089ca83dc99ce4869f6e2116b",
+    "experiments/course-focus-night/refinement.py": "a983e48346d8ab62657ade70372eff969cdf4f42b04a484c0869e25397e9512b",
+    "baselines_gff.py": "ad872be521b8124239fd38d5b7440e315830f49e47b2c86453d2480e5aa0b12a"
+  },
+  "rows": 208,
+  "csv_sha256": "38f7fa016279aaf490e610b28f4f4dfae0e5e7c4bca02da82bafae14c7ae581f"
+}
