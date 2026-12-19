@@ -1,0 +1,63 @@
+{
+  "status": "complete",
+  "split": "heldout_supplement",
+  "scene_count": 94,
+  "manifest_sha256": "1b774803325cb7ca01ea10959da42ff632ce09cd9b476b9b0d48fdf39e874a61",
+  "conditions": {
+    "clean": [
+      1.0,
+      0,
+      0
+    ],
+    "noise_b_strong": [
+      1.0,
+      0,
+      11
+    ],
+    "equal_noise": [
+      1.0,
+      5,
+      5
+    ],
+    "dark_b_noise": [
+      0.65,
+      2,
+      8
+    ]
+  },
+  "seed": 20261219,
+  "params": {
+    "search_radius": 5,
+    "patch_radius": 1,
+    "h_factor": 0.55
+  },
+  "blind_policy": "crossfit luma std divided by Euclidean RGB luma coefficient norm; then second divided by gain",
+  "software": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pillow": "13.0.0"
+  },
+  "source_sha256": {
+    "experiments/course-focus-night/denoise_heldout.py": "86c57850dc605d7463b3cb487de66986e7ab9e6e201deb8638fba0f26673592a",
+    "experiments/course-focus-night/denoise_baseline.py": "f6de9ede4a4616d13c9cca1911fef308e1c63fda3db06ca23aa651ca37e3dbaf",
+    "experiments/course-focus-night/benchmark.py": "340928a4115df34275af011cb0ecd16023f799f089ca83dc99ce4869f6e2116b",
+    "experiments/course-focus-night/refinement.py": "a983e48346d8ab62657ade70372eff969cdf4f42b04a484c0869e25397e9512b",
+    "src/reliable_focus/crossfit_floor.py": "8ad1084bf053c909fe1d114b2da606663527c3eee841015314b452c612f1af2a",
+    "baselines_gff.py": "ad872be521b8124239fd38d5b7440e315830f49e47b2c86453d2480e5aa0b12a"
+  },
+  "resume_checkpoints": [
+    {
+      "preserved_scenes": 6,
+      "partial_scenes_repeated": [],
+      "previous_metrics_sha256": "f99cae899adc5321f39b3fbb97d2cbee1239d12138afa069b8ae14bb979b0ba6"
+    },
+    {
+      "preserved_scenes": 13,
+      "partial_scenes_repeated": [],
+      "previous_metrics_sha256": "420f5378b54f93e0783b7c44552e25e58f30f9de815d0f8d8cf04062c41e41d6"
+    }
+  ],
+  "rows": 1128,
+  "metrics_sha256": "947815b0fce03977e0466df9596ec1b1e6b7f78ad0b2be73d15085789837d1dd",
+  "primary_metrics_sha256": "ee695d7468ae26f37f1e55439efe81c85c912e458d46f547692b027b0171ec47"
+}
