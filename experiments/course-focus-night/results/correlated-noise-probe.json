@@ -1,0 +1,45 @@
+{
+  "samples_per_condition": 128,
+  "shape": [
+    128,
+    128
+  ],
+  "metrics": {
+    "independent": {
+      "expected_gain": 20.0,
+      "empirical_gain": 19.997914390223478,
+      "empirical_q05_q95": [
+        19.688164808930225,
+        20.27564425527975
+      ],
+      "iid_formula_over_actual": 1.0
+    },
+    "smooth_0.7": {
+      "expected_gain": 4.614374225506648,
+      "empirical_gain": 4.611935765432748,
+      "empirical_q05_q95": [
+        4.480126854664348,
+        4.736440706445872
+      ],
+      "iid_formula_over_actual": 4.334282184883703
+    },
+    "smooth_1.3": {
+      "expected_gain": 0.5648997743344552,
+      "empirical_gain": 0.5672390271158263,
+      "empirical_q05_q95": [
+        0.5367325029694172,
+        0.598161354343776
+      ],
+      "iid_formula_over_actual": 35.40451051438866
+    },
+    "row_common": {
+      "expected_gain": 6.0,
+      "empirical_gain": 6.089179413360525,
+      "empirical_q05_q95": [
+        4.935996313236878,
+        7.376027153194108
+      ],
+      "iid_formula_over_actual": 3.3333333333333335
+    }
+  }
+}
