@@ -349,8 +349,8 @@
 \iftoggle{cvprfinal}{
   % In review and rebuttal mode, we use the "lineno" package for numbering lines.
   % When switching to a different mode, the "\@LN" macro may remain in cached .aux files,
-  % leading to build errors (https://github.com/cvpr-org/author-kit/issues/49).
-  % Defining the macro as empty fixes that (https://tex.stackexchange.com/a/125779).
+  % leading to build errors (CVPR author-kit issue 49).
+  % Defining the macro as empty fixes that (TeX Stack Exchange answer 125779).
   \makeatletter
   \providecommand{\@LN}[2]{}
   \makeatother
@@ -391,7 +391,7 @@
 
   % Patch amsmath commands so that the previous line and the equation itself
   % are numbered. Bug: multiline has an extra line number.
-  % https://tex.stackexchange.com/questions/461186/how-to-use-lineno-with-amsmath-align
+  % TeX Stack Exchange question 461186: lineno with amsmath align.
   \RequirePackage{etoolbox} %% <- for \pretocmd, \apptocmd and \patchcmd
 
   \newcommand*\linenomathpatch[1]{%

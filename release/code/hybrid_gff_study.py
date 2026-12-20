@@ -11,7 +11,7 @@ from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 from scipy.ndimage import uniform_filter
 
-from benchmark import ROOT,np,read_scene,degrade,psnr,ssim_luma,relative_gain,estimate_crossfit,sha
+from benchmark import setup_run,np,read_scene,degrade,psnr,ssim_luma,relative_gain,estimate_crossfit,sha
 from baselines_gff import GFFConfig,fuse_gff
 from denoise_baseline import denoise_nlm
 from refinement import refined
@@ -61,28 +61,29 @@ def evaluate(job):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--data',type=Path,required=True)
+    p.add_argument('--split',choices=('demo','dev'),default='demo')
+    p.add_argument('--data',type=Path)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--workers',type=int,default=2)
     p.add_argument('--seed',type=int,default=20261283)
     a=p.parse_args()
-    manifest=ROOT/'data/manifests/validation_v1.json'
-    scenes=json.loads(manifest.read_text())
-    assert len(scenes)==26 and all(s['split']=='validation' for s in scenes)
-    a.output.mkdir(parents=True,exist_ok=False)
+    try:
+        manifest,scenes,data=setup_run(a.split,a.data,a.output)
+    except (ValueError, FileExistsError) as error:
+        p.error(str(error))
     proto=a.output/'protocol.json'; f=a.output/'metrics.csv'
-    state=dict(status='running',split='development_only',scene_count=26,
+    state=dict(status='running',split=a.split,scene_count=len(scenes),
                manifest_sha256=sha(manifest),method_file_sha256=sha(Path(__file__)),
                seed=a.seed,conditions=list(MODES),setting='Same denoising; change where censored-channel repair enters GFF')
     proto.write_text(json.dumps(state,indent=2)+'\n')
     rows=[]
     with ProcessPoolExecutor(a.workers) as pool,f.open('w',newline='') as h:
         wr=None
-        for batch in pool.map(evaluate,[(s,a.data,a.seed) for s in scenes]):
+        for batch in pool.map(evaluate,[(s,data,a.seed) for s in scenes]):
             if wr is None:
                 wr=csv.DictWriter(h,fieldnames=batch[0]);wr.writeheader()
             wr.writerows(batch);h.flush();rows.extend(batch)
             print(batch[0]['scene'], len(rows), flush=True)
-    assert len(rows)==416
+    assert len(rows)==len(scenes)*len(MODES)*4
     state.update(status='complete',rows=len(rows),metrics_sha256=sha(f))
     proto.write_text(json.dumps(state,indent=2)+'\n')

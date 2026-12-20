@@ -13,11 +13,10 @@ def write_rgb(path, linear):
     Image.fromarray(np.rint(255 * np.clip(srgb, 0, 1)).astype(np.uint8)).save(path)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output_directory", type=Path)
-    args = parser.parse_args()
-    args.output_directory.mkdir(parents=True, exist_ok=True)
+def generate(output_directory):
+    """Write the three original demo PNGs to a local directory."""
+    output_directory = Path(output_directory)
+    output_directory.mkdir(parents=True, exist_ok=True)
     base = Image.new("RGB", (240, 160), (48, 65, 74))
     draw = ImageDraw.Draw(base)
     draw.rounded_rectangle((13, 20, 101, 135), radius=12, fill=(192, 76, 45))
@@ -36,7 +35,13 @@ def main():
     far = (1 - alpha) * ref + alpha * blurred
     for name, image in (("near-focus.png", near), ("far-focus.png", far),
                         ("all-in-focus-reference.png", ref)):
-        write_rgb(args.output_directory / name, image)
+        write_rgb(output_directory / name, image)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output_directory", type=Path)
+    generate(parser.parse_args().output_directory)
 
 
 if __name__ == "__main__":

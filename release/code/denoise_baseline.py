@@ -104,16 +104,17 @@ def evaluate(args):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--data',type=Path,required=True)
+    parser.add_argument("--split", choices=("demo", "dev"), default="demo")
+    parser.add_argument("--data", type=Path)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--workers',type=int,choices=(1,2),default=2)
     args=parser.parse_args()
     out=args.output
-    out.mkdir(parents=True,exist_ok=False)
-    manifest=bench.ROOT/'data/manifests/validation_v1.json'
-    scenes=json.loads(manifest.read_text())
-    assert len(scenes)==26 and all(s['split']=='validation' for s in scenes)
-    state=dict(status='running',split='development_only',scene_count=26,
+    try:
+        manifest,scenes,data=bench.setup_run(args.split,args.data,out)
+    except (ValueError, FileExistsError) as error:
+        parser.error(str(error))
+    state=dict(status='running',split=args.split,scene_count=len(scenes),
                manifest_sha256=bench.sha(manifest),conditions=CONDITIONS,seed=SEED,
                parameters=dict(search=2*SEARCH_RADIUS+1,patch=2*PATCH_RADIUS+1,h_factor=H_FACTOR,sigma='oracle per-source injected RGB, exposure-adjusted'),
                software=dict(numpy=np.__version__,scipy=bench.scipy.__version__,pillow=bench.pillow_version),
@@ -124,13 +125,13 @@ def main():
     records=[]
     with ProcessPoolExecutor(args.workers) as pool,(out/'metrics.csv').open('w',newline='') as handle:
         writer=None
-        for sid, rows in pool.map(evaluate,[(s,args.data) for s in scenes]):
+        for sid, rows in pool.map(evaluate,[(s,data) for s in scenes]):
             if writer is None:
                 writer=csv.DictWriter(handle,fieldnames=rows[0]); writer.writeheader()
             writer.writerows(rows); handle.flush()
             records.extend(rows)
             print(sid,len(records),flush=True)
-    assert len(records)==26*len(CONDITIONS)*2
+    assert len(records)==len(scenes)*len(CONDITIONS)*2
     summary={}
     for cond in CONDITIONS:
         rows=[row for row in records if row['condition']==cond]

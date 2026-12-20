@@ -4,7 +4,7 @@ import csv
 import json
 import time
 from pathlib import Path
-from benchmark import ROOT,np,read_scene,degrade,relative_gain,estimate_crossfit,sha
+from benchmark import setup_run,np,read_scene,degrade,relative_gain,estimate_crossfit,sha
 from scipy.ndimage import uniform_filter
 import denoise_baseline as original
 
@@ -77,15 +77,23 @@ def micro_correctness():
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--data',required=True,type=Path);p.add_argument('--output',required=True,type=Path)
+    p.add_argument('--split',choices=('demo','dev'),default='demo')
+    p.add_argument('--data',type=Path)
+    p.add_argument('--output',required=True,type=Path)
     p.add_argument('--repeats',type=int,default=4)
     a=p.parse_args()
     small=micro_correctness()
-    scenes={s['scene_id']:s for s in json.loads((ROOT/'data/manifests/validation_v1.json').read_text())}
-    a.output.mkdir(parents=True,exist_ok=False)
+    if a.repeats < 1:
+        p.error('--repeats must be at least 1')
+    try:
+        _,inventory,data=setup_run(a.split,a.data,a.output)
+    except (ValueError, FileExistsError) as error:
+        p.error(str(error))
+    scenes={scene['scene_id']:scene for scene in inventory}
+    ids=('WHU-083','WHU-056','WHU-044') if a.split=='dev' else tuple(scenes)
     rows=[]
-    for sid in ('WHU-083','WHU-056','WHU-044'):
-        scene=scenes[sid];x=read_scene(scene,a.data)
+    for sid in ids:
+        scene=scenes[sid];x=read_scene(scene,data)
         u,v=degrade(x['A'],x['B'],'bright_b_noise',20261219,int(sid[-3:]))
         g=relative_gain(u,v)
         sigma=estimate_crossfit(u,v)[0][1]/(g*float(np.linalg.norm([.299,.587,.114])))
@@ -107,7 +115,7 @@ if __name__=='__main__':
     f=a.output/'metrics.csv'
     with f.open('w',newline='') as h:
         w=csv.DictWriter(h,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
-    z={'status':'complete','standalone_array_checks':small,'scene_count':3,'rows':len(rows),
+    z={'status':'complete','standalone_array_checks':small,'scene_count':len(ids),'split':a.split,'rows':len(rows),
        'metrics_sha256':sha(f),'source_sha256':sha(Path(__file__)),
        'note':'Single CPU process, interleaved repeats, bitwise equality for specified Python-float sigma. Does not change the frozen benchmarks.'}
     (a.output/'protocol.json').write_text(json.dumps(z,indent=2)+'\n')

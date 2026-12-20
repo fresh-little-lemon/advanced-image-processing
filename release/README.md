@@ -1,7 +1,14 @@
 # 面向曝光差异与噪声的可靠多焦点图像融合
 
-- [干净版融合程序、使用说明和测试图生成器](code/README.md)
-- [CVPR 格式的 LaTeX 稿](report/main.tex)
-- [实验过程、数据来源和逐场景结果](../experiments/course-focus-night/RESULTS_INDEX.md)
+本目录是独立发布包，不需要仓库的研究或文档目录。运行所需的项目代码、合成图生成程序、数据清单、实验汇总和报告源码都在本目录内。
 
-`code/` 保留了论文方法和补充实验的融合入口；`report/` 保留独立可编译的匿名稿。提交专用的具名 PDF、原建议书和 PPT 以课程压缩包为准。
+| 路径 | 内容 |
+| --- | --- |
+| DATASETS.md | 数据来源、开发和留出划分、参考图及原图再分发范围 |
+| code | 融合程序、基线、批量评测、离线演示和测试，先读其中的 README.md |
+| code/manifests | 论文原图文件名、角色和校验值 |
+| results | 论文实测的已归档聚合结果和冻结参数 |
+| report | LaTeX 源码、模板、文献库和本地构建脚本 |
+| 多焦点融合-CVPR实验报告.pdf | 已编译的报告，阅读不需要安装 LaTeX |
+
+有 Python 及三个声明的依赖即可离线运行合成演示；报告单独编译需要带有 xeCJK、amsmath、natbib 的 XeLaTeX 环境，以及 Noto CJK 和 Liberation Serif 字体。构建时进入 report 目录运行 sh build.sh。论文使用的第三方原始图片不随公开包发布。复现论文的原图实测需要持有相应原图，详见 DATASETS.md。已归档的结果可以直接阅读，不需要原图。

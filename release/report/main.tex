@@ -15,7 +15,7 @@
 }
 \renewcommand{\elvbf}{\normalfont\bfseries\fontsize{11}{13}\selectfont}
 \renewcommand{\tenbf}{\normalfont\bfseries\fontsize{10}{12}\selectfont}
-\usepackage[breaklinks,colorlinks,allcolors=blue]{hyperref}
+\usepackage[draft]{hyperref}
 \usepackage{etoolbox}
 \def\confName{CVPR}
 \def\confYear{2027}
@@ -102,7 +102,7 @@ D(p)=\bigl(E_1(p)-\widehat\sigma_1^2\bigr)
 
 在 128 组 $96\times96$ 常量图加噪的配对诊断中，每次用相同的模板、图块与样本数比较两种估计。在入选块上重复使用选块残差，估计方差平均为真实值的 50.9\%；改用同一块中的留出残差后，平均为真实值的 100.2\%。这一差异来自估计时是否复用了选块样本。
 
-此前的拉普拉斯软选择使用式~\eqref{eq:score} 的噪声底校正，并结合中值与引导滤波生成权重。本文保留该评���与选源框架，加入曝光归一化和裁剪处理（图~\ref{fig:pipeline}）。
+此前的拉普拉斯软选择使用式~\eqref{eq:score} 的噪声底校正，并结合中值与引导滤波生成权重。本文保留该评分与选源框架，加入曝光归一化和裁剪处理（图~\ref{fig:pipeline}）。
 
 \IfFileExists{sections/method-final.tex}{\input{sections/method-final}}{}
 \begin{figure*}[!t]

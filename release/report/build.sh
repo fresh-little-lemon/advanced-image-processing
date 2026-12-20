@@ -1,12 +1,9 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-if [ -d ../cvpr-draft/.cache ]; then
-  export XDG_CACHE_HOME="$(realpath ../cvpr-draft/.cache)"
-  set -- -C "$@"
-fi
-# Fallback for the offline bundle when the system TeX font files are installed.
-for font in /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/*.pfb; do
-  [ -f "$font" ] && [ ! -e "${font##*/}" ] && ln -s "$font" "${font##*/}" || true
-done
-tectonic -X compile "$@" --keep-logs main.tex
+command -v xelatex >/dev/null || { printf '%s\n' 'XeLaTeX is required.' >&2; exit 1; }
+command -v bibtex >/dev/null || { printf '%s\n' 'BibTeX is required.' >&2; exit 1; }
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+bibtex main
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+xelatex -interaction=nonstopmode -halt-on-error main.tex
