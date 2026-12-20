@@ -32,4 +32,4 @@
 
     python benchmark.py --split test --data local_data --output test_results --workers 4
 
-dev、test 和 external 分别对应 26 个开发场景、94 个留出场景和 13 个实拍图对。请将已有的原图放在自己选择的本地输入目录；--data 接收该目录。程序会按本目录 manifests 中的文件名和 SHA-256 校验，缺图或图不一致时在启动实验前报错，不会自行下载。数据存放结构和授权范围写在发布包的 DATASETS.md。
+dev、test 和 external 分别对应 26 个开发场景、94 个留出场景和 13 个实拍图对。请将已有的原图放在自己选择的本地输入目录；--data 接收该目录。程序会按本目录 manifests 中的文件名和 SHA-256 校验，缺图或图不一致时在启动实验前报错，不会自行下载。从发布包的根目录可运行 python code/fetch_data.py --dataset all --data-root local_data 下载并校验论文输入。分数据集下载、手工下载和目录格式见发布包的 DATASETS.md。
