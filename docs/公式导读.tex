@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=23mm,bottom=20mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,xcolor,hyperref}
+\setmainfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.14}
+\definecolor{ink}{HTML}{172D48}
+\definecolor{slate}{HTML}{475B72}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{9pt}
+\hypersetup{hidelinks,pdftitle={多焦点图像融合：公式导读}}
+\newcommand{\topic}[2]{{\small\sffamily\color{slate}高级图像处理\qquad 课程项目导读 / 公式推导\par}\vspace{2pt}\hrule\vspace{13pt}{\sffamily\LARGE\bfseries\color{ink}#1\par}{\small\color{slate}#2\par}\vspace{7pt}}
+\newcommand{\question}[1]{\par\vspace{7pt}{\sffamily\large\bfseries\color{ink}#1\par}}
+\begin{document}
+
+\topic{从 RGB 到可以比较的亮度}{公式导读 01 / 05  |  论文式 (1) 和 (2)}
+\question{式 (1)：先把一张图量成一个数，再谈曝光}
+每个像素原本有红、绿、蓝三个数。为了只比较局部的明暗变化，算法先用一组固定权重把它们合成一个数。第 i 张图在这个位置算出的数记作 $Y_i$。\par
+\[
+Y_i=0.299R_i+0.587G_i+0.114B_i
+\]
+这三个权重借自 ITU-R BT.601-7。标准把它们用在编码后的 RGB 信号上；我们的代码用在已经转成线性值的 RGB 上，所以它在这里是亮度代理量，不是标准本身规定的转换。\par
+\[
+Y_i=e_iS_i+n_i\qquad X_i=Y_i/e_i=S_i+n_i/e_i
+\]
+$S_i$ 是原本的亮度，$e_i$ 是曝光倍数，$n_i$ 是噪声。式 (1) 说：真实亮度先乘曝光，再叠加噪声。如果画面没有过曝裁剪，除回这个倍数就得到同尺度的 $X_i$。噪声幅度也被除以 $e_i$，所以衡量噪声强度的方差要除以 $e_i$ 的平方。比如曝光倍数是 2，归一化后噪声幅度减半，方差变成四分之一。\par
+\question{式 (2)：窗口平均，只让两张图都有证据的位置投票}
+\[
+\langle U\rangle_{M,p}=\frac{\sum_{u\in\mathcal{N}_p}M(u)U(u)}{\sum_{u\in\mathcal{N}_p}M(u)}
+\]
+p 是当前像素，u 遍历以 p 为中心的小窗口。U 可以是后面算出的细节能量。M 是筛选开关：同一位置的两张图都能计算有效响应用 1，否则用 0。分子加有效分数，分母数有效位置。如果只剩 3 个分数 2、4、6，平均就是 12 ÷ 3 = 4，不是除以窗口总像素数。\par
+{\small\color{slate}实现用 7×7 窗口来汇总；它是本文的空间尺度选择，不是公式推出来的。有效位置太少时直接使用后面的低支持规则。\par}\par
+\clearpage
+\topic{从卷积核到清晰度分数}{公式导读 02 / 05  |  论文式 (3)、(4) 和 (5)}
+\question{式 (3)–(4)：为什么噪声也会让拉普拉斯变大？}
+拉普拉斯把上、下、左、右四个值相加，再减去四倍中心值。平坦区的五个真实值差不多，和接近 0；一条陡的边缘通常留下更大的正或负响应。但五个像素上的噪声也会被同一个卷积核加权。\par
+\[
+h=\begin{bmatrix}0&1&0\\1&-4&1\\0&1&0\end{bmatrix},\qquad h*X=X_{\mathrm{up}}+X_{\mathrm{down}}+X_{\mathrm{left}}+X_{\mathrm{right}}-4X_{\mathrm{center}}
+\]
+\[
+\operatorname{Var}(h*n)=\left[(-4)^2+4\cdot1^2\right]\sigma^2=20\sigma^2
+\]
+20 来自卷积系数的平方和：中心的噪声标准差被乘 4，所以贡献 16 份方差；四个邻居各贡献 1 份。在噪声独立、等方差的假设下，这些方差可以直接相加。\par
+\[
+\mathbb{E}[(s+z)^2]=s^2+2s\mathbb{E}[z]+\mathbb{E}[z^2]=s^2+20\sigma^2
+\]
+这里 s 是无噪声边缘的响应，z 是滤波后的噪声。噪声均值为 0，交叉项平均消失；留下的  $20\sigma^2$ 会把平方响应的平均值抬高。若噪声在邻近像素之间相关，不能直接相加，需用论文写的协方差表达式。\par
+\question{式 (5)：减掉噪声底，再比较两张图}
+\[
+E_i(p)=\left\langle (h*X_i)^2/20\right\rangle_{M,p}
+\]
+\[
+D(p)=(E_1-\widehat{\sigma}_1^2)-(E_2-\widehat{\sigma}_2^2)
+\]
+先除以 20，使噪声贡献正好是一份$\sigma^2$，再扣掉估计值。假如 A 原始得分是 5、噪声贡献是 1；B 原始得分是 7、噪声贡献是 4，校正后就是 4 对 3，应该偏向 A。正分偏 A，负分偏 B；这一步只改选哪张图，不对像素本身做去噪。\par
+\clearpage
+\topic{从残差估计噪声有多强}{公式导读 03 / 05  |  论文式 (6)}
+\question{先造一个尽量不看平坦亮度、只看局部变化的量}
+\[
+r=x_{00}-x_{01}-x_{10}+x_{11}
+\]
+从 2×2 像素块算上面的对角差分。四个像素如果相同，结果是 0；如果它们有独立噪声，四个系数都是 ±1，残差方差是像素噪声方差的 4 倍，标准差是 2 倍。真实纹理也可能产生残差，所以估计时用波动较小的块。\par
+\question{式 (6)：0.6745 不用记，是标准正态的第 75 百分位}
+\[
+\operatorname{MAD}(R)=\operatorname{med}|R-\operatorname{med}R|
+\]
+\[
+\widehat{\sigma}^{2}_{\mathrm{fold}}=\left[\frac{\operatorname{MAD}(R)}{2\,\Phi^{-1}(0.75)}\right]^2
+\]
+MAD 衡量的是：一半的残差距离其中位数有多近。在标准正态分布里，围绕 0 的这段区间两边各留出 25\%，因此右端点就是第 75 百分位，写作 $\Phi^{-1}(0.75)$。估计时先除以这个分位数，把 MAD 还原成残差标准差；再除以 2，换回像素噪声标准差；最后平方得到方差。\par
+\question{为什么一半样本选块，另一半样本估计？}
+如果专挑骰子掷得小的几组，再用同一批结果估算平时会掷多大，估计会偏小。这里也一样。代码把 8×8 区域分成 16 个不重叠的 2×2 小块，按棋盘格分成两组。一组找波动最低的 20\% 大块，同一批入选块里的另一组才用来估计。交换两组，再平均两次方差。\par
+{\small\color{slate}8×8 和 20\% 是实现选择；16 是划分后算出的数量；第 75 百分位和标准差倍率 2 来自分布与卷积核。三种数字的来历不同。\par}\par
+\clearpage
+\topic{从曝光比例到可靠的选图权重}{公式导读 04 / 05  |  论文式 (7)、(8) 及权重生成}
+\question{式 (7)：用没变形的亮度关系，估整张图差多少曝光}
+\[
+\ell=\operatorname{med}_{p\in\Omega}[\log\overline{Y}_2(p)-\log\overline{Y}_1(p)],\qquad \widehat g=\exp(\ell)
+\]
+上横线表示先对附近 11×11 的像素取平均；这样同一条边缘只因失焦而挪动的几个像素，不会太影响比例。只用两图都不太暗也不接近饱和的位置；这些位置组成 Ω。对数相减就是对数比，取中位数再指数变回倍率。如果有效位置大多表明 B 约是 A 的 1.5 倍，估计的 g 就约是 1.5。\par
+0.04 的亮度下限用来避开暗部的小分母；对数比的 0.04 是另一件事，约等于 4\% 的曝光差，小于它不改曝光。32 个合格位置和 [1/4, 4] 的增益范围也是代码的保护设置。\par
+\question{式 (8)：有效位置少时，不让少数像素主导}
+\[
+D_{\mathrm{mix}}=\beta D_M+(1-\beta)D_{\mathrm{all}},\quad \beta=c\,\mathbf{1}_{\{c\geq 0.5\}}
+\]
+c 是窗口里有效位置所占比例；$D_M$ 只看有效位置，$D_{\mathrm{all}}$ 看整个窗口。如果 80\% 有效，取 80\% 的有效分数与 20\% 的全窗口分数；只有 30\% 有效，则令权重为 0，退回全窗口。0.5 是主方法的回退门槛，不是受控实验硬选择用的 70\%。\par
+\question{为什么还要缩放分数再算软权重？}
+\[
+\operatorname{Var}[(s+z)^2]=4s^2\nu+2\nu^2
+\]
+这里 z 是零均值高斯噪声，方差为 $\nu$。展开后只有 2sz 与 $z^2$ 会波动：第一项的方差是 4$s^2$ν，第二项是 2$\nu^2$；高斯分布对称，二者协方差为 0。实现用它构造波动尺度，大噪声时减小分数的绝对值，再用 S 形函数把分数变成 0–1 的权重。它不是“选对的概率”。\par
+\clearpage
+\topic{从裁剪修复到最终输出}{公式导读 05 / 05  |  论文式 (9) 及实验读数}
+\question{式 (9)：只修第二张图被裁剪的颜色通道}
+\[
+\widetilde I_{2,j}=I_{2,j}/\widehat g+C_j\max(0,I_{1,j}-I_{2,j}/\widehat g)
+\]
+j 分别指红、绿、蓝，$C_j$ 表示这个通道是否满足修复条件。第二张图因偏亮碰到上限时，记录中只知道它至少亮到某个值；除以 g 后，这仍只是下界，不是原值。若第一张图同一通道比这个下界更高，就使用第一张的值，否则保留下界。没有裁剪的通道 $C_j$ = 0，不动。\par
+比如第二张通道已裁到 1，g = 2，除完只知道它至少是 0.5。若第一张同处是 0.7，公式就用 0.7；若第一张只有 0.4，则留 0.5。算法借用另一张图的观测，不声称恢复了已丢失的真实光强。\par
+\question{最终融合：不是在两张图之间整块切换}
+\[
+I_{\mathrm{out}}=wI_1+(1-w)\widetilde I_2
+\]
+w 是第一张图占多少。比如 w = 0.75，那就是取第一张的 75\%、第二张的 25\%。中值滤波清理零散的误判，引导滤波让权重尽量沿实际边缘变化。\par
+\question{实验表里的数字和公式常数不是一回事}
+94 是 MFI-WHU 的留出场景数，不是实验重复次数。四个曝光条件的 31.39 dB 与 29.88 dB，是分别对同一批场景和同一组条件做等权平均。PSNR 衡量离全清晰参考有多远，不等于选源准确率；13 对 MFFW 实拍图没有全清晰参考，所以只比较加扰动前后输出变化。\par
+{\small\color{slate}标准：ITU-R BT.601-7（2011）。参数出处与复现入口见仓库《数字与参数出处》。\par}\par
+\end{document}
